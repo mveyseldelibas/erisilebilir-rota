@@ -1,0 +1,360 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Erişilebilir Rota</title>
+<meta name="description" content="Tekerlekli sandalye, yaşlı ya da yavaş yürüyen ve bebek arabası için yaya rotası: merdivenden kaçınır, eğimi ve kaldırım bilgisini hesaba katar, kaldırım verisi olmayan yerleri açıkça gösterir. OSM ve Copernicus GLO-30.">
+<link rel="stylesheet" href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css">
+<style>
+  :root { --bg: #f6f7f9; --panel: rgba(255,255,255,.97); --ink: #1d232b; --muted: #5d6773; --line: #d9dee5; --accent: #7b1fa2; --chip: #eef1f5;
+          --yaya: #2b7bd6; --var: #2e9d55; --yok: #e08a00; --veriyok: #8a94a3; --mer: #d32f2f; }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg: #12161b; --panel: rgba(24,29,36,.97); --ink: #e7ebf0; --muted: #9aa5b1; --line: #313a45; --accent: #c77ddb; --chip: #26303b; } }
+  :root[data-theme="dark"] { --bg: #12161b; --panel: rgba(24,29,36,.97); --ink: #e7ebf0; --muted: #9aa5b1; --line: #313a45; --accent: #c77ddb; --chip: #26303b; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; background: var(--bg); color: var(--ink); font: 14px/1.4 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  #harita { position: fixed; inset: 0; }
+  #panel { position: fixed; left: 12px; top: 12px; width: 360px; max-height: calc(100% - 24px); overflow: auto; background: var(--panel);
+           border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; box-shadow: 0 4px 18px rgba(0,0,0,.12); }
+  h1 { font-size: 18px; margin: 0 0 2px; } h1 small { font-weight: 500; color: var(--muted); font-size: 13px; }
+  .alt { color: var(--muted); font-size: 12.5px; margin: 0 0 8px; }
+  .satir { display: flex; gap: 6px; align-items: center; margin: 6px 0; flex-wrap: wrap; }
+  select, button { font: inherit; color: var(--ink); background: var(--chip); border: 1px solid var(--line); border-radius: 6px; padding: 5px 8px; }
+  button { cursor: pointer; }
+  .profil { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin: 8px 0 4px; }
+  .profil button { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 7px 4px; font-size: 12.5px; line-height: 1.15; }
+  .profil button span.i { font-size: 20px; line-height: 1; }
+  .profil button[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .ornek { display: flex; flex-wrap: wrap; gap: 4px; } .ornek button { font-size: 12px; padding: 3px 7px; }
+  .kutu { border-top: 1px solid var(--line); margin-top: 10px; padding-top: 8px; }
+  .kutu b.bas { display: block; font-size: 12px; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); margin-bottom: 4px; }
+  label.k { display: flex; gap: 6px; align-items: center; margin: 3px 0; cursor: pointer; }
+  .lej { display: flex; flex-wrap: wrap; gap: 3px 10px; font-size: 12px; color: var(--muted); margin: 2px 0 6px 24px; }
+  .lej i { display: inline-block; width: 16px; height: 4px; border-radius: 2px; margin-right: 4px; vertical-align: middle; }
+  .lej i.kesik { background: repeating-linear-gradient(90deg, var(--veriyok) 0 4px, transparent 4px 7px) !important; }
+  .buyuk { display: flex; gap: 16px; align-items: baseline; } .buyuk div { font-size: 12px; color: var(--muted); }
+  .buyuk b { display: block; font-size: 22px; color: var(--ink); font-variant-numeric: tabular-nums; }
+  table.ozet { width: 100%; border-collapse: collapse; font-size: 13px; margin-top: 6px; }
+  table.ozet td { padding: 2px 0; } table.ozet td:last-child { text-align: right; font-variant-numeric: tabular-nums; }
+  .cubuk { display: flex; height: 12px; border-radius: 3px; overflow: hidden; margin: 6px 0 2px; background: var(--chip); }
+  .cubuk span { display: block; height: 100%; }
+  .cubuk span.vy { background: repeating-linear-gradient(135deg, var(--veriyok) 0 3px, #c5ccd6 3px 6px); }
+  #profilCiz { width: 100%; height: 70px; display: block; margin-top: 4px; }
+  .not { font-size: 11.5px; color: var(--muted); margin: 6px 0 0; }
+  .uyari { background: #fff4d6; color: #5c4400; border-radius: 6px; padding: 6px 8px; font-size: 12px; margin: 6px 0 0; }
+  .uyari.kirmizi { background: #fde3e1; color: #6b1410; }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .uyari { background: #3a3020; color: #f3dfa8; } :root:not([data-theme="light"]) .uyari.kirmizi { background: #3d1f1d; color: #f5c2bd; } }
+  a { color: var(--accent); }
+  #ipucu { font-size: 12.5px; }
+  #ac { display: none; }
+  .maplibregl-popup-content { background: var(--panel); color: var(--ink); border-radius: 8px; font-size: 13px; max-width: 280px; }
+  .maplibregl-popup-tip { display: none; }
+  .imlec { width: 26px; height: 26px; border-radius: 50%; color: #fff; font-weight: 700; display: grid; place-items: center; border: 2px solid #fff;
+           box-shadow: 0 1px 4px rgba(0,0,0,.4); font-size: 13px; cursor: grab; }
+  @media (max-width: 640px) {
+    #panel { left: 0; right: 0; top: auto; bottom: 0; width: auto; max-height: 60%; border-radius: 12px 12px 0 0; padding: 10px 16px; }
+    #panel.kapali { max-height: 56px; overflow: hidden; }
+    #ac { display: inline-block; float: right; }
+  }
+</style>
+</head>
+<body>
+<div id="harita" role="application" aria-label="Erişilebilir rota haritası"></div>
+<div id="panel">
+  <button id="ac" aria-label="Paneli aç/kapat">▾</button>
+  <h1>Erişilebilir Rota <small id="pilotAd"></small></h1>
+  <p class="alt">Kime göre yürüme rotası: merdivenden kaçınır, eğimi ve kaldırım bilgisini hesaba katar. Kaldırım verisi olmayan yerleri gizlemez, <b>kesikli çizgiyle</b> gösterir.</p>
+  <div class="satir"><select id="pilot" aria-label="Bölge" style="flex:1"></select></div>
+
+  <div class="profil" role="group" aria-label="Kim için">
+    <button data-p="tekerlekli" aria-pressed="true"><span class="i" aria-hidden="true">♿</span>Tekerlekli sandalye</button>
+    <button data-p="yasli" aria-pressed="false"><span class="i" aria-hidden="true">🚶</span>Yaşlı / yavaş yürüyen</button>
+    <button data-p="bebek" aria-pressed="false"><span class="i" aria-hidden="true">👶</span>Bebek arabası</button>
+  </div>
+  <label class="k"><input type="checkbox" id="kStandart" checked> Karşılaştır: standart (en kısa) rota <span class="not" style="margin:0">gri kesikli</span></label>
+
+  <p id="ipucu" class="not">Haritaya tıklayın: önce <b>başlangıç</b>, sonra <b>varış</b>. İşaretleri sürükleyebilirsiniz. Ya da bir örnek seçin:</p>
+  <div class="ornek" id="ornekler"></div>
+
+  <div id="sonuc" class="kutu" hidden>
+    <b class="bas" id="sonucBas">Rota</b>
+    <div class="buyuk"><div><b id="sMesafe">–</b>mesafe</div><div><b id="sSure">–</b>tahmini süre</div><div><b id="sMer">–</b>merdiven</div></div>
+    <div id="sKars" class="not"></div>
+    <div class="cubuk" id="cubuk" aria-hidden="true"></div>
+    <div class="lej" style="margin-left:0" id="cubukLej"></div>
+    <table class="ozet" id="ozetTablo"></table>
+    <div id="uyarilar"></div>
+    <canvas id="profilCiz" aria-label="Yükselti profili"></canvas>
+    <p class="not" style="margin-top:2px">Yükselti profili: uydu yüzey modelinden (Copernicus GLO-30, 30 m) süzülmüş tahmin.</p>
+    <div class="satir"><button id="temizle">Temizle</button></div>
+  </div>
+
+  <div class="kutu">
+    <b class="bas">Katmanlar</b>
+    <label class="k"><input type="checkbox" id="kKapsam" checked> Kaldırım bilgisi (OSM)</label>
+    <div class="lej">
+      <span><i style="background:var(--yaya)"></i>yaya yolu, ayrı kaldırım, geçit</span>
+      <span><i style="background:var(--var)"></i>kaldırım var (etiket)</span>
+      <span><i style="background:var(--yok)"></i>kaldırım yok (etiket)</span>
+      <span><i class="kesik"></i>veri yok</span>
+      <span><i style="background:var(--mer)"></i>merdiven</span>
+    </div>
+    <label class="k"><input type="checkbox" id="kEgim"> Eğim (uydu yüzey modelinden tahmin)</label>
+    <div class="lej" id="egimLej"></div>
+  </div>
+
+  <div class="kutu">
+    <b class="bas">Bu bölgede veri ne durumda</b>
+    <div id="kapsam" class="not" style="margin:0;font-size:12.5px"></div>
+  </div>
+
+  <p class="uyari">Bu bir <b>rota önerisidir</b>, sahada doğrulanmadı. Kaldırım genişliği, park etmiş araç, rampa ve asansörlerin çalışıp çalışmadığı bilinmez. Eğim uydu yüzey modelinden tahmindir; kısa ve dik rampaları kaçırabilir.</p>
+  <p class="not">Yollar © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap katkıcıları</a> (ODbL) · Yükselti: Copernicus WorldDEM-30 © DLR e.V. 2010-2014 ve © Airbus Defence and Space GmbH 2014-2018, Avrupa Birliği ve ESA COPERNICUS kapsamında · Altlık: <a href="https://openfreemap.org" target="_blank" rel="noopener">OpenFreeMap</a> · Kod MIT · <span id="kaynakTarih"></span></p>
+</div>
+
+<script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
+<script src="rota.js"></script>
+<script>
+"use strict";
+const $ = id => document.getElementById(id);
+const R = window.Rota;
+const PILOTLAR = [
+  { id: "beyoglu", ad: "Beyoğlu–Karaköy (İstanbul)" },
+  { id: "adapazari", ad: "Adapazarı merkez (Sakarya)" }
+];
+const ORNEK = {
+  beyoglu: [
+    { ad: "Karaköy → Galata Kulesi", a: [28.9757, 41.0222], b: [28.97413, 41.02565] },
+    { ad: "Kabataş → Taksim", a: [28.9925, 41.0335], b: [28.9858, 41.0369] },
+    { ad: "Tophane → Cihangir", a: [28.9820, 41.0262], b: [28.9840, 41.0315] }
+  ],
+  adapazari: [
+    { ad: "Atatürk Bulvarı → Cumhuriyet Cd.", a: [30.40249, 40.77481], b: [30.40111, 40.76396] },
+    { ad: "Çark Cd. → Ankara Cd.", a: [30.39030, 40.77830], b: [30.40620, 40.78330] }
+  ]
+};
+const EGIM_SINIR = [0.03, 0.05, 0.08, 0.12], EGIM_RENK = ["#cfe6cf", "#f0e08c", "#f0a24a", "#d9531e", "#8e1b10"];
+const EGIM_AD = ["<%3", "%3–5", "%5–8", "%8–12", ">%12"];
+$("egimLej").innerHTML = EGIM_RENK.map((c, i) => `<span><i style="background:${c}"></i>${EGIM_AD[i]}</span>`).join("");
+const fmtM = m => m >= 1000 ? (m / 1000).toFixed(2).replace(".", ",") + " km" : Math.round(m) + " m";
+const yuz = x => "%" + (100 * x).toFixed(x < 0.1 && x > 0 ? 1 : 0).replace(".", ",");
+const css = v => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+
+let AG = null, profil = "tekerlekli", noktaA = null, noktaB = null, imA = null, imB = null, C = {};
+window.hazir = false;
+
+PILOTLAR.forEach(p => $("pilot").insertAdjacentHTML("beforeend", `<option value="${p.id}">${p.ad}</option>`));
+$("ac").onclick = () => $("panel").classList.toggle("kapali");
+
+function webglVar() { try { const c = document.createElement("canvas"); return !!(c.getContext("webgl2") || c.getContext("webgl")); } catch (e) { return false; } }
+if (!webglVar()) $("harita").innerHTML = '<p style="padding:24px 24px 24px 400px;color:var(--muted)">Bu tarayıcıda WebGL kapalı ya da desteklenmiyor; harita çizilemiyor. Donanım hızlandırmayı açıp sayfayı yenileyin.</p>';
+const harita = new maplibregl.Map({ container: "harita", style: "https://tiles.openfreemap.org/styles/positron", center: [28.981, 41.032], zoom: 15,
+  attributionControl: { compact: true } });
+window.harita = harita;
+harita.addControl(new maplibregl.NavigationControl({ showCompass: false }), "top-right");
+
+function durum(a, i) {            // 0 yaya yolu, 1 kaldırım var, 3 kaldırım yok, 4 veri yok, 5 merdiven
+  if (a.b[i] & 1) return 5;
+  if (a.yt[i] !== 0) return 0;
+  const kd = a.kd[i]; return kd === 1 || kd === 2 ? 1 : kd;
+}
+function egimSinif(e) { let k = 0; while (k < 4 && e > EGIM_SINIR[k]) k++; return k; }
+
+function agGeo(a) {
+  const F = [];
+  for (let i = 0; i < a.u.length; i++) {
+    if (a.b[i] & 512) continue;
+    const c = []; for (let k = 0; k < a.gn[i]; k++) c.push([a.base[0] + a.gx[a.g0[i] + k] / 1e6, a.base[1] + a.gy[a.g0[i] + k] / 1e6]);
+    F.push({ type: "Feature", id: i, properties: { i, d: durum(a, i), e: egimSinif(a.eg[i] / 1000) }, geometry: { type: "LineString", coordinates: c } });
+  }
+  return { type: "FeatureCollection", features: F };
+}
+
+const BOS = { type: "FeatureCollection", features: [] };
+harita.on("load", () => {
+  harita.addSource("ag", { type: "geojson", data: BOS });
+  harita.addSource("rota", { type: "geojson", data: BOS });
+  harita.addSource("std", { type: "geojson", data: BOS });
+  const gen = ["interpolate", ["linear"], ["zoom"], 13, 1, 16, 3, 18, 6];
+  harita.addLayer({ id: "egim", type: "line", source: "ag", layout: { visibility: "none", "line-cap": "round" },
+    paint: { "line-color": ["match", ["get", "e"], 0, EGIM_RENK[0], 1, EGIM_RENK[1], 2, EGIM_RENK[2], 3, EGIM_RENK[3], EGIM_RENK[4]], "line-width": gen } });
+  harita.addLayer({ id: "kapsam", type: "line", source: "ag", filter: ["!=", ["get", "d"], 4], layout: { "line-cap": "round" },
+    paint: { "line-color": ["match", ["get", "d"], 0, css("--yaya"), 1, css("--var"), 3, css("--yok"), css("--mer")],
+             "line-width": ["interpolate", ["linear"], ["zoom"], 13, ["case", ["==", ["get", "d"], 5], 2, 1], 16, ["case", ["==", ["get", "d"], 5], 4.5, 3], 18, ["case", ["==", ["get", "d"], 5], 8, 6]], "line-opacity": 0.85 } });
+  harita.addLayer({ id: "kapsam-vy", type: "line", source: "ag", filter: ["==", ["get", "d"], 4],
+    paint: { "line-color": css("--veriyok"), "line-width": gen, "line-dasharray": [2, 1.6], "line-opacity": 0.9 } });
+  harita.addLayer({ id: "std", type: "line", source: "std", layout: { "line-cap": "round", "line-join": "round" },
+    paint: { "line-color": "#39424e", "line-width": 3.5, "line-dasharray": [1.5, 1.2], "line-opacity": 0.85 } });
+  harita.addLayer({ id: "rota-kenar", type: "line", source: "rota", layout: { "line-cap": "round", "line-join": "round" },
+    paint: { "line-color": "#ffffff", "line-width": 10 } });
+  harita.addLayer({ id: "rota", type: "line", source: "rota", filter: ["!=", ["get", "k"], "vy"], layout: { "line-cap": "round", "line-join": "round" },
+    paint: { "line-color": ["match", ["get", "k"], "mer", css("--mer"), "#7b1fa2"], "line-width": 6 } });
+  harita.addLayer({ id: "rota-vy", type: "line", source: "rota", filter: ["==", ["get", "k"], "vy"], layout: { "line-join": "round" },
+    paint: { "line-color": "#7b1fa2", "line-width": 6, "line-dasharray": [1, 0.9] } });
+  harita.on("click", tik);
+  for (const l of ["kapsam", "kapsam-vy", "egim"]) {
+    harita.on("mouseenter", l, () => { if (noktaA && noktaB) harita.getCanvas().style.cursor = "help"; });
+    harita.on("mouseleave", l, () => harita.getCanvas().style.cursor = "");
+  }
+  pilotYukle(new URLSearchParams(location.search).get("bolge") || "beyoglu");
+});
+
+async function pilotYukle(id) {
+  $("pilot").value = id;
+  const p = PILOTLAR.find(x => x.id === id); $("pilotAd").textContent = p.ad;
+  const a = R.hazirla(await (await fetch(`veri/${id}.json`)).json());
+  AG = a; C = {};
+  for (const k of Object.keys(R.PROFIL)) C[k] = R.maliyetler(a, k);
+  harita.getSource("ag").setData(agGeo(a));
+  harita.jumpTo({ center: a.merkez, zoom: a.zoom });
+  temizle();
+  $("ornekler").innerHTML = ORNEK[id].map((o, j) => `<button data-j="${j}">${o.ad}</button>`).join("");
+  $("ornekler").querySelectorAll("button").forEach(b => b.onclick = () => { const o = ORNEK[id][+b.dataset.j]; noktaKoy("A", o.a); noktaKoy("B", o.b); hesapla(true); });
+  kapsamYaz(a);
+  $("kaynakTarih").textContent = "OSM verisi: " + a.kaynak.replace(/.*\((.*)\).*/, "$1");
+  window.hazir = true;
+}
+$("pilot").onchange = e => pilotYukle(e.target.value);
+
+function kapsamYaz(a) {
+  const k = a.kapsam;
+  $("kapsam").innerHTML =
+    `Kaldırım var/yok bilgisi olan araç yolu (uzunlukça): <b>${yuz(k.arac_yolu_kaldirim_bilgisi_var_pay)}</b>; ana caddelerde ${yuz(k.ana_yol_kaldirim_bilgisi_var_pay)}.<br>` +
+    `Ayrı çizilmiş kaldırım: ${String(k.ayri_kaldirim_cizgisi_km).replace(".", ",")} km · yaya geçidi: ${k.yaya_gecidi_sayi} · merdiven: ${k.merdiven_kenar} parça (${Math.round(k.merdiven_m)} m), ` +
+    `tekerlekli rampalı: ${k.merdiven_rampali_tekerlekli}.<br>` +
+    `Zemin bilgisi olan yürüme yolu: ${yuz(k.yurunur_yuzey_bilgisi_var_pay)}. Kaldırım taşı etiketi: ${k.kaldirim_tasi_alcak_kenar} alçak, ${k.kaldirim_tasi_yuksek_kenar} yüksek.`;
+}
+
+function imlec(ad, renk) { const d = document.createElement("div"); d.className = "imlec"; d.style.background = renk; d.textContent = ad; return d; }
+function noktaKoy(ad, ll) {
+  if (ad === "A") { noktaA = ll; if (!imA) { imA = new maplibregl.Marker({ element: imlec("A", "#2e7d32"), draggable: true }).setLngLat(ll).addTo(harita); imA.on("dragend", () => { const p = imA.getLngLat(); noktaA = [p.lng, p.lat]; hesapla(); }); } else imA.setLngLat(ll); }
+  else { noktaB = ll; if (!imB) { imB = new maplibregl.Marker({ element: imlec("B", "#c62828"), draggable: true }).setLngLat(ll).addTo(harita); imB.on("dragend", () => { const p = imB.getLngLat(); noktaB = [p.lng, p.lat]; hesapla(); }); } else imB.setLngLat(ll); }
+}
+
+function tik(ev) {
+  if (!AG) return;
+  const ll = [ev.lngLat.lng, ev.lngLat.lat];
+  if (!noktaA) { noktaKoy("A", ll); $("ipucu").innerHTML = "Şimdi <b>varış</b> noktasına tıklayın."; return; }
+  if (!noktaB) { noktaKoy("B", ll); hesapla(); return; }
+  const f = harita.queryRenderedFeatures([[ev.point.x - 4, ev.point.y - 4], [ev.point.x + 4, ev.point.y + 4]], { layers: ["kapsam", "kapsam-vy", "egim"].filter(l => harita.getLayoutProperty(l, "visibility") !== "none") });
+  if (f.length) kenarBilgi(f[0].properties.i, ev.lngLat);
+}
+
+const YT_AD = ["araç yolu", "ayrı çizilmiş kaldırım", "yaya geçidi", "yaya yolu / meydan / patika", "merdiven"];
+const KD_AD = ["", "kaldırım var (OSM etiketi)", "kaldırım ayrı çizilmiş", "kaldırım yok (OSM etiketi)", "<b>veri yok</b>: kaldırımın olup olmadığı bilinmiyor"];
+const YZ_AD = ["bilinmiyor", "düzgün (asfalt, beton, karo)", "pürüzlü (Arnavut kaldırımı, taş)", "toprak / çakıl"];
+const pop = new maplibregl.Popup({ closeButton: true, maxWidth: "290px" });
+function kenarBilgi(i, ll) {
+  const a = AG, b = a.b[i], e = a.eg[i] / 1000;
+  let h = `<b>${kacis(a.isim[a.ad[i]]) || "(adsız)"}</b><br>${YT_AD[a.yt[i]]}`;
+  if (a.yt[i] === 0) h += `<br>${KD_AD[a.kd[i]]}`;
+  h += `<br>Yüzey: ${YZ_AD[a.yz[i]]}`;
+  h += `<br>Eğim: ${yuz(e)} ${a.ek[i] ? "(OSM etiketi)" : "(uydu modelinden tahmin)"}`;
+  if (b & 1) h += `<br>Merdiven${b & 2 ? ", tekerlekli rampası var" : b & 4 ? ", bebek arabası rampası var" : ", rampa bilgisi yok"}${b & 8 ? ", tırabzanlı" : ""}`;
+  if (b & 16) h += "<br>Yüksek kaldırım taşı"; if (b & 32) h += "<br>Alçaltılmış kaldırım taşı";
+  if (b & 64) h += "<br>Geçilmez engel (turnike, kapı vb.)";
+  if (a.w[i]) h += `<br>Genişlik: ${String(a.w[i]).replace(".", ",")} m`;
+  pop.setLngLat(ll).setHTML(h).addTo(harita);
+}
+function kacis(s) { return String(s || "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c])); }
+
+document.querySelectorAll(".profil button").forEach(b => b.onclick = () => profilSec(b.dataset.p));
+function profilSec(p) {
+  profil = p;
+  document.querySelectorAll(".profil button").forEach(x => x.setAttribute("aria-pressed", x.dataset.p === p ? "true" : "false"));
+  if (noktaA && noktaB) hesapla();
+}
+window.profilSec = profilSec;
+
+function rotaGeo(a, r) {
+  return { type: "FeatureCollection", features: R.geometri(a, r).map(({ e, c }) => ({ type: "Feature",
+    properties: { k: a.b[e] & 1 ? "mer" : (a.yt[e] === 0 && a.kd[e] === 4) ? "vy" : "bilinen" }, geometry: { type: "LineString", coordinates: c } })) };
+}
+
+function hesapla(sigdir) {
+  const a = AG; pop.remove();
+  const s = R.enYakin(a, ...noktaA), t = R.enYakin(a, ...noktaB);
+  $("sonuc").hidden = false; $("ipucu").innerHTML = "İşaretleri sürükleyebilir ya da profili değiştirebilirsiniz.";
+  $("sonucBas").textContent = "Rota: " + R.PROFIL[profil].ad;
+  const r = R.bul(a, C[profil], s.dugum, t.dugum);
+  const rs = $("kStandart").checked ? R.bul(a, C.standart, s.dugum, t.dugum) : null;
+  harita.getSource("std").setData(rs ? { type: "FeatureCollection", features: [{ type: "Feature", properties: {}, geometry: { type: "LineString", coordinates: R.geometri(a, rs).flatMap((p, j) => j ? p.c.slice(1) : p.c) } }] } : BOS);
+  const U = [];
+  if (s.m > 150 || t.m > 150) U.push(["", `Seçilen noktalardan biri yaya ağına ${Math.round(Math.max(s.m, t.m))} m uzakta; en yakın yoldan başlatıldı.`]);
+  if (!r) {
+    harita.getSource("rota").setData(BOS);
+    for (const id of ["sMesafe", "sSure", "sMer"]) $(id).textContent = "–";
+    $("ozetTablo").innerHTML = ""; $("cubuk").innerHTML = ""; $("cubukLej").innerHTML = ""; $("sKars").textContent = ""; profilCiz(null);
+    U.push(["kirmizi", profil === "tekerlekli" ? "Bu iki nokta arasında ağda <b>merdivensiz bir yol bulunamadı</b>. Ya gerçekten yok ya da OSM'de rampa, asansör veya bağlantı eksik." : "Bu iki nokta arasında yol bulunamadı."]);
+    $("uyarilar").innerHTML = U.map(([k, m]) => `<p class="uyari ${k}">${m}</p>`).join("");
+    return;
+  }
+  const o = R.ozet(a, r, profil);
+  harita.getSource("rota").setData(rotaGeo(a, r)); soluk(true);
+  $("sMesafe").textContent = fmtM(o.uzunluk); $("sSure").textContent = Math.max(1, Math.round(o.sure_dk)) + " dk"; $("sMer").textContent = o.merdiven;
+  if (rs) {
+    const os = R.ozet(a, rs, "standart"), fark = o.uzunluk - os.uzunluk;
+    $("sKars").innerHTML = Math.abs(fark) < 5 ? "Standart rotayla aynı uzunlukta." :
+      `Standart rotadan <b>${fmtM(fark)}</b> (${yuz(fark / os.uzunluk)}) daha uzun. Standart rota: ${fmtM(os.uzunluk)}, ${os.merdiven} merdiven parçası, en dik ${yuz(os.en_dik)}.`;
+  } else $("sKars").textContent = "";
+  const L = o.uzunluk, parca = [["var(--yaya)", o.yaya_yolu_m, "yaya yolu"], ["var(--var)", o.kaldirim_var_m, "kaldırım var"], ["var(--yok)", o.kaldirim_yok_m, "kaldırım yok"], ["", o.veri_yok_m, "veri yok"]];
+  $("cubuk").innerHTML = parca.map(([c, m]) => m > 0 ? `<span class="${c ? "" : "vy"}" style="width:${100 * m / L}%;${c ? "background:" + c : ""}"></span>` : "").join("");
+  $("cubukLej").innerHTML = parca.filter(p => p[1] > 0).map(([c, m, ad]) => `<span><i class="${c ? "" : "kesik"}" style="${c ? "background:" + c : ""}"></i>${ad} ${yuz(m / L)}</span>`).join("");
+  $("ozetTablo").innerHTML = [
+    ["Kaldırım verisi yok", `<b>${fmtM(o.veri_yok_m)}</b> (${yuz(o.veri_yok_m / L)})`],
+    ["En dik kesim (tahmin)", yuz(o.en_dik)],
+    ["%8'den dik", fmtM(o.dik8_m)],
+    ["Pürüzlü zemin (Arnavut kaldırımı vb.)", fmtM(o.puruzlu_m)],
+    ["Zemin bilgisi yok", yuz(o.yuzey_bilinmiyor_m / L)],
+    ["Yüksek kaldırım taşı (etiketli)", o.yuksek_kerb]
+  ].map(([k, v]) => `<tr><td>${k}</td><td>${v}</td></tr>`).join("");
+  if (o.veri_yok_m / L > 0.3) U.push(["", `Kesikli kısımlarda (rota uzunluğunun ${yuz(o.veri_yok_m / L)}) kaldırımın olup olmadığı bilinmiyor. Buralarda rota yalnız yol ağına ve eğime göre seçildi.`]);
+  if (o.merdiven > 0 && profil !== "yasli") U.push(["kirmizi", `Rotada ${o.merdiven} merdiven parçası var: ağda bundan kaçınan bir yol bulunamadı ya da çok uzun.`]);
+  if (o.dik8_m > 0 && profil === "tekerlekli") U.push(["", `Rotada %8'den dik görünen ${fmtM(o.dik8_m)} kesim var; tekerlekli sandalyeyle yardım gerekebilir. Eğim uydu modelinden tahmin olduğu için yerinde farklı olabilir.`]);
+  $("uyarilar").innerHTML = U.map(([k, m]) => `<p class="uyari ${k}">${m}</p>`).join("");
+  profilCiz(r);
+  if (sigdir) {
+    const bb = new maplibregl.LngLatBounds(noktaA, noktaA); bb.extend(noktaB);
+    R.geometri(a, r).forEach(p => p.c.forEach(c => bb.extend(c)));
+    const mobil = innerWidth <= 640;
+    harita.fitBounds(bb, { padding: mobil ? { top: 40, bottom: innerHeight * 0.6 + 20, left: 30, right: 30 } : { top: 60, bottom: 60, left: 400, right: 60 }, duration: 600, maxZoom: 17 });
+  }
+}
+window.rotaKur = (a, b, sigdir = true) => { noktaKoy("A", a); noktaKoy("B", b); hesapla(sigdir); };
+
+function profilCiz(r) {
+  const cv = $("profilCiz"), dpr = devicePixelRatio || 1, W = cv.clientWidth, H = cv.clientHeight;
+  cv.width = W * dpr; cv.height = H * dpr; const g = cv.getContext("2d"); g.scale(dpr, dpr); g.clearRect(0, 0, W, H);
+  if (!r) return;
+  const a = AG; let x = 0; const P = [];
+  let n = r.yon[0] > 0 ? a.u[r.ke[0]] : a.v[r.ke[0]]; P.push([0, a.nz[n] / 10]);
+  r.ke.forEach((e, j) => { x += a.L[e]; n = r.yon[j] > 0 ? a.v[e] : a.u[e]; P.push([x, a.nz[n] / 10]); });
+  const z0 = Math.min(...P.map(p => p[1])), z1 = Math.max(...P.map(p => p[1])), dz = Math.max(z1 - z0, 10);
+  const px = v => 28 + (W - 32) * v / x, py = v => H - 14 - (H - 22) * (v - z0) / dz;
+  g.fillStyle = css("--chip"); g.strokeStyle = "#7b1fa2"; g.lineWidth = 2;
+  g.beginPath(); g.moveTo(px(0), H - 14); P.forEach(p => g.lineTo(px(p[0]), py(p[1]))); g.lineTo(px(x), H - 14); g.closePath(); g.fill();
+  g.beginPath(); P.forEach((p, j) => j ? g.lineTo(px(p[0]), py(p[1])) : g.moveTo(px(p[0]), py(p[1]))); g.stroke();
+  g.fillStyle = css("--muted"); g.font = "10px system-ui";
+  g.fillText(Math.round(z1) + " m", 0, 10); g.fillText(Math.round(z0) + " m", 0, H - 16); g.fillText(fmtM(x), W - 44, H - 2);
+}
+
+function soluk(v) {
+  if (!harita.getLayer("kapsam")) return;
+  harita.setPaintProperty("kapsam", "line-opacity", v ? 0.4 : 0.85);
+  harita.setPaintProperty("kapsam-vy", "line-opacity", v ? 0.5 : 0.9);
+  harita.setPaintProperty("egim", "line-opacity", v ? 0.55 : 1);
+}
+function temizle() {
+  soluk(false);
+  noktaA = noktaB = null; if (imA) imA.remove(); if (imB) imB.remove(); imA = imB = null;
+  if (harita.getSource("rota")) { harita.getSource("rota").setData(BOS); harita.getSource("std").setData(BOS); }
+  $("sonuc").hidden = true; pop.remove();
+  $("ipucu").innerHTML = "Haritaya tıklayın: önce <b>başlangıç</b>, sonra <b>varış</b>. İşaretleri sürükleyebilirsiniz. Ya da bir örnek seçin:";
+}
+$("temizle").onclick = temizle;
+$("kStandart").onchange = () => { if (noktaA && noktaB) hesapla(); };
+$("kKapsam").onchange = e => { for (const l of ["kapsam", "kapsam-vy"]) harita.setLayoutProperty(l, "visibility", e.target.checked ? "visible" : "none"); };
+$("kEgim").onchange = e => harita.setLayoutProperty("egim", "visibility", e.target.checked ? "visible" : "none");
+</script>
+</body>
+</html>

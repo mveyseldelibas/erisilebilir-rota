@@ -1,0 +1,8 @@
+/veri/
+medya/kare/
+medya/dene/
+medya/*.log
+__pycache__/
+hf-space/
+sonuc/*.log
+medya/*.mp4
