@@ -14,11 +14,13 @@ const yuzde = (x, q) => { if (!x.length) return null; const s = [...x].sort((a, 
 const r3 = x => x == null ? null : Math.round(x * 1000) / 1000;
 
 const sonuc = {};
-for (const p of ["adapazari", "beyoglu"]) {
+const ZOR = { tekerlekli: 0.12, yasli: 0.15, bebek: 0.15 };   // sayfadaki ile aynı: bunu aşan kısa rota yerine daha düz seçenek önerilir
+const PILOTLAR = fs.readdirSync(path.join(KOK, "web", "veri")).filter(f => /^[a-z]+\.json$/.test(f)).map(f => f.slice(0, -5)).sort();
+for (const p of PILOTLAR) {
   const a = R.hazirla(JSON.parse(fs.readFileSync(path.join(KOK, "web", "veri", p + ".json"), "utf8")));
   const k = a.kutu, rnd = rng(54 + p.length);
   const ic = [];
-  for (let i = 0; i < a.lon.length; i++) if (a._acik[i] && a.lon[i] > k[0] && a.lon[i] < k[2] && a.lat[i] > k[1] && a.lat[i] < k[3]) ic.push(i);
+  for (let i = 0; i < a.lon.length; i++) if (a._ana[i] && a.lon[i] > k[0] && a.lon[i] < k[2] && a.lat[i] > k[1] && a.lat[i] < k[3]) ic.push(i);
   const C = {}; for (const pr of PROF) C[pr] = R.maliyetler(a, pr);
   const ciftler = [];
   while (ciftler.length < CIFT) {
@@ -26,11 +28,16 @@ for (const p of ["adapazari", "beyoglu"]) {
     const d = Math.hypot((a.lon[s] - a.lon[t]) * a._mx, (a.lat[s] - a.lat[t]) * a._my);
     if (d >= 400 && d <= 1500) ciftler.push([s, t]);
   }
-  const S = {}; for (const pr of PROF) S[pr] = [];
+  const S = {}, D = {}; for (const pr of PROF) { S[pr] = []; D[pr] = []; }
   for (const [s, t] of ciftler) {
     for (const pr of PROF) {
       const r = R.bul(a, C[pr], s, t);
       S[pr].push(r ? { ...R.ozet(a, r, pr), ke: new Set(r.ke) } : null);
+      // profil rotası ZOR eşiğini aşıyorsa: eşiği aşan kesimler kapalıyken yol var mı, ne kadar uzun?
+      if (r && ZOR[pr] && S[pr].at(-1).en_dik > ZOR[pr]) {
+        const z = ZOR[pr], c = C[pr].map((w, i) => a.eg[i] / 1000 > z ? Infinity : w), rd = R.bul(a, c, s, t);
+        D[pr].push(rd ? R.ozet(a, rd, pr).uzunluk / S[pr].at(-1).uzunluk : -1);
+      }
     }
   }
   const o = { cift: CIFT, profiller: {} };
@@ -68,6 +75,11 @@ for (const p of ["adapazari", "beyoglu"]) {
         merdivenli_standart_cift: ekMer.length,
         merdivenden_kacinca_ek_m_ortanca: ekMer.length ? Math.round(yuzde(ekMer, 0.5)) : null,
         merdivenden_kacinca_ek_m_p90: ekMer.length ? Math.round(yuzde(ekMer, 0.9)) : null,
+        zor_esik: ZOR[pr],
+        rota_zor_esigi_asan_pay: r3(D[pr].length / v.length),
+        zor_asanlarda_daha_duz_yol_var_pay: D[pr].length ? r3(ort(D[pr].map(x => x > 0 ? 1 : 0))) : null,
+        daha_duz_yol_uzama_oran_ortanca: D[pr].filter(x => x > 0).length ? r3(yuzde(D[pr].filter(x => x > 0), 0.5)) : null,
+        daha_duz_yol_uzama_oran_p90: D[pr].filter(x => x > 0).length ? r3(yuzde(D[pr].filter(x => x > 0), 0.9)) : null,
         standart_merdivenli_bu_profil_merdivensiz_pay: ekMer.length ? r3(ort(S[pr].filter((x, j) => x && S.standart[j] && S.standart[j].merdiven > 0).map(x => x.merdiven === 0 ? 1 : 0))) : null
       });
     }

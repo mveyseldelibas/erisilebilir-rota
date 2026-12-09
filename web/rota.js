@@ -83,6 +83,16 @@
     a._mx = 111320 * Math.cos(a.merkez[1] * Math.PI / 180); a._my = 110574;
     a._acik = new Uint8Array(n);
     for (let i = 0; i < m; i++) if (!(a.b[i] & 512)) { a._acik[a.u[i]] = 1; a._acik[a.v[i]] = 1; }
+    // en büyük bağlı parça: nokta oraya bağlanır (kopuk küçük yol parçalarına değil)
+    const par = new Int32Array(n).fill(-1); let enB = -1, enS = 0, no = 0;
+    for (let k = 0; k < n; k++) {
+      if (par[k] >= 0 || !a._acik[k]) continue;
+      const yig = [k]; par[k] = no; let say = 0;
+      while (yig.length) { const x = yig.pop(); say++;
+        for (let j = der[x]; j < der[x + 1]; j++) { const e = kn[j]; if (a.b[e] & 512) continue; const y = a.u[e] === x ? a.v[e] : a.u[e]; if (par[y] < 0) { par[y] = no; yig.push(y); } } }
+      if (say > enS) { enS = say; enB = no; } no++;
+    }
+    a._ana = new Uint8Array(n); for (let k = 0; k < n; k++) if (par[k] === enB) a._ana[k] = 1;
     return a;
   }
 
@@ -116,10 +126,59 @@
     return { ke, yon, maliyet: d[t] };
   }
 
-  function enYakin(a, lon, lat) {
+  // Rota seçenekleri. Profil rotası eğimi cezalandırır ama yasaklamaz; dik bir kesim kısa bir yoldaysa onu seçebilir.
+  // Burada aynı profil maliyetiyle, eğimi E'den dik kesimler kapatılarak rotalar aranır (E küçükten büyüğe):
+  //   en düz   = yol bulunan en küçük E (iki nokta arasında kaçınılamayan en dik eğim; DEM tahmini)
+  //   dengeli  = profil rotasından en çok %40 uzun olan rotalar içinde en küçük E'li olan
+  // Sonuçlar aynıysa tekrar edilmez. Her öğe: { ad, r, esik }.
+  const ESIK = [0.03, 0.04, 0.05, 0.06, 0.07, 0.08, 0.09, 0.10, 0.12, 0.14, 0.17, 0.20, 0.25, 0.30];
+  function esikliBul(a, c, s, t, E, k) {
+    for (let i = 0; i < c.length; i++) k[i] = a.eg[i] / 1000 > E ? INF : c[i];
+    return bul(a, k, s, t);
+  }
+  function uzun(a, r) { let L = 0; for (const e of r.ke) L += a.L[e]; return L; }
+  function enDik(a, r) { let m = 0; for (const e of r.ke) if (a.eg[e] > m) m = a.eg[e]; return m / 1000; }
+  function secenekler(a, c, s, t, oran = 1.4) {
+    const r0 = bul(a, c, s, t); if (!r0) return [];
+    const L0 = uzun(a, r0), d0 = enDik(a, r0), k = new Float64Array(c.length);
+    const liste = [{ ad: "kisa", r: r0, esik: null, L: L0, dik: d0 }];
+    if (d0 <= 0.05) return liste;                           // zaten düz: seçenek aramaya gerek yok
+    let duz = null, deng = null;
+    for (const E of ESIK) {
+      if (E > d0 - 0.02) break;                             // en az 2 puan daha düz olmayan seçenek gösterilmez
+      const r = esikliBul(a, c, s, t, E, k); if (!r) continue;
+      const L = uzun(a, r), o = { r, esik: E, L, dik: enDik(a, r) };
+      if (!duz) duz = o;
+      if (!deng && L <= L0 * oran) { deng = o; break; }
+    }
+    const ayni = (x, y) => x && y && Math.abs(x.L - y.L) < 5 && Math.abs(x.dik - y.dik) < 0.001;
+    if (deng && !ayni(deng, liste[0])) liste.push({ ad: "dengeli", ...deng });
+    if (duz && !ayni(duz, liste[0]) && !ayni(duz, deng)) liste.push({ ad: "duz", ...duz });
+    return liste;
+  }
+
+  // Bir maliyet dizisine göre (o profille geçilebilen kenarlar) en büyük bağlı parçanın düğüm maskesi.
+  // Profil noktası buna bağlanır: tekerlekli için yalnız merdivenle ulaşılan bir köşeye bağlanmasın.
+  const _maske = new WeakMap();
+  function anaMaske(a, c) {
+    if (_maske.has(c)) return _maske.get(c);
+    const n = a.nx.length, par = new Int32Array(n).fill(-1); let enB = -1, enS = 0, no = 0;
+    for (let k = 0; k < n; k++) {
+      if (par[k] >= 0 || !a._ana[k]) continue;
+      const yig = [k]; par[k] = no; let say = 0;
+      while (yig.length) { const x = yig.pop(); say++;
+        for (let j = a._der[x]; j < a._der[x + 1]; j++) { const e = a._kn[j]; if (c[e] === INF) continue; const y = a.u[e] === x ? a.v[e] : a.u[e]; if (par[y] < 0) { par[y] = no; yig.push(y); } } }
+      if (say > enS) { enS = say; enB = no; } no++;
+    }
+    const m = new Uint8Array(n); for (let k = 0; k < n; k++) if (par[k] === enB) m[k] = 1;
+    _maske.set(c, m); return m;
+  }
+
+  function enYakin(a, lon, lat, maske) {
+    const M = maske || a._ana;
     let en = -1, ed = INF;
     for (let i = 0; i < a.lon.length; i++) {
-      if (!a._acik[i]) continue;
+      if (!M[i]) continue;
       const dx = (a.lon[i] - lon) * a._mx, dy = (a.lat[i] - lat) * a._my, d = dx * dx + dy * dy;
       if (d < ed) { ed = d; en = i; }
     }
@@ -157,7 +216,7 @@
     return parca;
   }
 
-  const Rota = { PROFIL, hazirla, maliyetler, bul, enYakin, ozet, geometri };
+  const Rota = { PROFIL, hazirla, maliyetler, bul, secenekler, anaMaske, enYakin, ozet, geometri };
   g.Rota = Rota;
   if (typeof module !== "undefined") module.exports = Rota;
 })(typeof window !== "undefined" ? window : globalThis);

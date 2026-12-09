@@ -11,6 +11,13 @@ CHROME = r"C:\Program Files\Google\Chrome\Application\chrome.exe"
 PORT = 9352
 KIP, URL, OUT = sys.argv[1], sys.argv[2], sys.argv[3]
 os.makedirs(OUT, exist_ok=True)
+if URL.startswith("yerel"):          # "yerel" ya da "yerel?bolge=..": web/ klasörünü bu süreç içinde, yalnız 127.0.0.1'de sun
+    import functools, http.server, threading
+    WEB = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "web")
+    srv = http.server.ThreadingHTTPServer(("127.0.0.1", 0), functools.partial(http.server.SimpleHTTPRequestHandler, directory=WEB))
+    srv.RequestHandlerClass.log_message = lambda *a: None
+    threading.Thread(target=srv.serve_forever, daemon=True).start()
+    URL = f"http://127.0.0.1:{srv.server_address[1]}/" + URL[5:]
 W, H = (1280, 720) if KIP != "mobil" else (390, 800)
 import psutil, time
 while psutil.virtual_memory().available / 1e9 < float(os.environ.get("RAM_GB", "2")):
@@ -63,7 +70,9 @@ async def ana():
             await cmd("Emulation.setDeviceMetricsOverride", width=W, height=H, deviceScaleFactor=1, mobile=KIP == "mobil")
             await cmd("Page.navigate", url=URL); await asyncio.sleep(3)
             await ev("new Promise(r=>{const f=()=>window.hazir?r(1):setTimeout(f,300);f()})"); await asyncio.sleep(3)
-            if KIP in ("dene", "mobil"):
+            if KIP == "ara":
+                await ara_dene(ev, kare, cmd)
+            elif KIP in ("dene", "mobil"):
                 await kare(1, ad="1_acilis.png")
                 await ev(f"rotaKur({ORNEK_B[0]},{ORNEK_B[1]})"); await kare(1.5, ad="2_tekerlekli_karakoy.png")
                 print("panel:", (await ev("document.getElementById('sonuc').innerText"))[:600])
@@ -78,6 +87,41 @@ async def ana():
                 await video(ev, kare)
             print("konsol:", konsol[:20])
             print("kare", k[0])
+
+
+async def ara_dene(ev, kare, cmd):
+    """Adres arama, konum, haritadan seçme ve rota seçenekleri denemesi."""
+    yaz = lambda h, q: ev(f"(()=>{{const i=document.getElementById('q{h}');i.focus();i.value={json.dumps(q)};i.dispatchEvent(new Event('input'));return document.getElementById('l{h}').innerText}})()")
+    sec = lambda h: ev(f"document.getElementById('q{h}').dispatchEvent(new KeyboardEvent('keydown',{{key:'Enter'}}))")
+    panel = lambda: ev("['bilgi','secenek','secNot','sonuc'].map(i=>document.getElementById(i).innerText.slice(0,700)).join(' /// ')")
+    await kare(1, ad="a1_acilis.png")
+    for q in ["galata kul", "kabatas iskele", "taksim cami", "istiklal cd", "pera müze", "cihangir", "eczane", "yok böyle bir yer"]:
+        print(f"ARA {q!r} ->", (await yaz("A", q)).replace(chr(10), " | ")[:300])
+    await yaz("A", "kabatas iskele"); await sec("A")
+    await yaz("B", "taksim cami"); await sec("B"); await kare(1.5, ad="a2_kabatas_taksim_tekerlekli.png")
+    print("PANEL tekerlekli:", await panel())
+    await ev("profilSec('yasli')"); await kare(1, ad="a3_yasli.png"); print("PANEL yasli:", await panel())
+    await ev("document.querySelector('#secenek button:last-child').click()"); await kare(1, ad="a4_en_duz.png"); print("PANEL en düz:", await panel())
+    # konum: Tophane, sonra Ankara (bölge dışı)
+    await cmd("Browser.grantPermissions", permissions=["geolocation"])
+    await cmd("Emulation.setGeolocationOverride", latitude=41.0267, longitude=28.9829, accuracy=25)
+    await ev("temizle(); document.getElementById('konum').click()"); await asyncio.sleep(2)
+    print("KONUM A:", await ev("document.getElementById('qA').value"))
+    await yaz("B", "cihangir cami"); await sec("B"); await kare(1.5, ad="a5_konum_cihangir.png"); print("PANEL konum:", await panel())
+    await cmd("Emulation.setGeolocationOverride", latitude=39.9208, longitude=32.8541, accuracy=30)
+    await ev("konumKullan([32.8541,39.9208],30)"); await asyncio.sleep(1)
+    print("BÖLGE DIŞI:", await ev("document.getElementById('bilgi').innerText"))
+    # haritadan seç
+    await ev("temizle(); document.querySelector('[data-sec=B]').click()")
+    await ev("harita.fire('click',{lngLat:{lng:28.9858,lat:41.0369},point:harita.project([28.9858,41.0369])})")
+    await ev("document.querySelector('[data-sec=A]').click(); harita.fire('click',{lngLat:{lng:28.9746,lat:41.0290},point:harita.project([28.9746,41.0290])})")
+    await kare(1.5, ad="a6_haritadan.png")
+    for pil, j, ad in [("konak", 1, "a7_konak_kadifekale.png"), ("kizilay", 1, "a8_kizilay_sihhiye.png"), ("kadikoy", 2, "a9_kadikoy_moda.png")]:
+        await ev(f"profilSec('tekerlekli'); pilotYukle('{pil}').then(()=>{{const s=document.getElementById('ornekler');s.value='{j}';s.dispatchEvent(new Event('change'))}})")
+        await kare(2.5, ad=ad); print("PİLOT", pil, ":", (await panel()).replace(chr(10), " | ")[:700])
+    print("ARA eczane (kadikoy):", (await yaz("A", "eczane")).replace(chr(10), " | ")[:300])
+    print("ARA no (kadikoy):", (await yaz("A", "moda cd 12")).replace(chr(10), " | ")[:300])
+    print("HARİTADAN:", await ev("document.getElementById('qA').value+' / '+document.getElementById('qB').value")); print(await panel())
 
 
 ALT_JS = """(t=>{let d=document.getElementById('altyazi');if(!d){d=document.createElement('div');d.id='altyazi';
