@@ -204,6 +204,26 @@
     return o;
   }
 
+  // Rotanın ana caddeyi (primary/secondary/trunk) karşıdan karşıya geçtiği kavşaklar (ana cadde düğümün iki yanında sürüyor, rota ona girmeden geçiyor). gecitli: o kavşakta OSM'de yaya geçidi çizgisi var.
+  // Geçidi işaretlenmemiş kavşakta rampa, ışık ya da çizgi olup olmadığı bilinmez (çoğu zaman yalnız veri eksik).
+  const _kav = new WeakMap();
+  function gecisler(a, r) {
+    if (!_kav.has(a)) {
+      const n = a.lon.length, anaD = new Uint8Array(n), gecD = new Uint8Array(n);
+      for (let e = 0; e < a.u.length; e++) {
+        if ((a.b[e] & 2048) && a.yt[e] === 0) { anaD[a.u[e]]++; anaD[a.v[e]]++; }
+        if (a.yt[e] === 2) { gecD[a.u[e]] = 1; gecD[a.v[e]] = 1; }
+      }
+      _kav.set(a, { anaD, gecD });
+    }
+    const { anaD, gecD } = _kav.get(a), ana = e => (a.b[e] & 2048) && a.yt[e] === 0, out = [];
+    for (let j = 1; j < r.ke.length; j++) {
+      const e0 = r.ke[j - 1], e = r.ke[j], x = (a.u[e0] === a.u[e] || a.u[e0] === a.v[e]) ? a.u[e0] : a.v[e0];
+      if (anaD[x] >= 2 && !ana(e0) && !ana(e)) out.push({ dugum: x, ll: [a.lon[x], a.lat[x]], gecitli: !!(gecD[x] || a.yt[e0] === 2 || a.yt[e] === 2) });
+    }
+    return out;
+  }
+
   // rota çizgisi: kenar geometrilerini yönüne göre birleştirir; her kenar için ayrı parça da döner
   function geometri(a, r) {
     const parca = [];
@@ -216,7 +236,7 @@
     return parca;
   }
 
-  const Rota = { PROFIL, hazirla, maliyetler, bul, secenekler, anaMaske, enYakin, ozet, geometri };
+  const Rota = { PROFIL, hazirla, maliyetler, bul, secenekler, anaMaske, enYakin, ozet, geometri, gecisler };
   g.Rota = Rota;
   if (typeof module !== "undefined") module.exports = Rota;
 })(typeof window !== "undefined" ? window : globalThis);

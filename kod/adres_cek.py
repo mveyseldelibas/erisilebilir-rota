@@ -111,14 +111,19 @@ def parke_yer(il, kutular):
 
 def pbf_dugum(kutular):
     import osmium
-    while psutil.virtual_memory().available / 1e9 < 2.0:
+    while psutil.virtual_memory().available / 1e9 < float(os.environ.get("ER_RAM_GB", 2.0)):
         print(f"boş RAM {psutil.virtual_memory().available / 1e9:.2f} GB < 2; bekleniyor", flush=True); time.sleep(60)
     out = defaultdict(list)
     t0 = time.time()
     fp = osmium.FileProcessor(str(PBF), osmium.osm.NODE).with_filter(osmium.filter.KeyFilter("name", "addr:housenumber"))
+    hucre = defaultdict(list)                       # 0,1° hücre -> o hücreye değen kutular (çok bölgede hızlı eleme)
+    for p, k in kutular.items():
+        for i in range(math.floor(k[0] * 10), math.floor(k[2] * 10) + 1):
+            for j in range(math.floor(k[1] * 10), math.floor(k[3] * 10) + 1):
+                hucre[(i, j)].append((p, k))
     for n in fp:
         lon, lat = n.location.lon, n.location.lat
-        for p, k in kutular.items():
+        for p, k in hucre.get((math.floor(lon * 10), math.floor(lat * 10)), ()):
             if not icinde(k, lon, lat): continue
             tg = dict(n.tags)
             tr = tur_bul(tg)

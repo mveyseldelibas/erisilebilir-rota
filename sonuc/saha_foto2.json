@@ -1,0 +1,494 @@
+[
+ {
+  "id": "beyoglu-h1",
+  "kent": "beyoglu",
+  "tur": "gecit",
+  "ll": [
+   28.968737,
+   41.032665
+  ],
+  "rota_sayisi": 3,
+  "foto": {
+   "goruntu_id": "334746461346657",
+   "yil": 2019,
+   "mesafe_m": 5.2,
+   "panorama": false,
+   "aday_sayisi": 38,
+   "dosya": "beyoglu-h1.jpg"
+  }
+ },
+ {
+  "id": "beyoglu-h2",
+  "kent": "beyoglu",
+  "tur": "gecit",
+  "ll": [
+   28.982569,
+   41.031231
+  ],
+  "rota_sayisi": 2,
+  "foto": {
+   "goruntu_id": "2087940674690890",
+   "yil": 2019,
+   "mesafe_m": 4.6,
+   "panorama": false,
+   "aday_sayisi": 138,
+   "dosya": "beyoglu-h2.jpg"
+  }
+ },
+ {
+  "id": "beyoglu-h3",
+  "kent": "beyoglu",
+  "tur": "gecit",
+  "ll": [
+   28.991405,
+   41.045999
+  ],
+  "rota_sayisi": 1,
+  "foto": null,
+  "neden": "25 m içinde görüntü yok"
+ },
+ {
+  "id": "beyoglu-h4",
+  "kent": "beyoglu",
+  "tur": "gecit",
+  "ll": [
+   28.979694,
+   41.02885
+  ],
+  "rota_sayisi": 1,
+  "foto": {
+   "goruntu_id": "211091827274001",
+   "yil": 2019,
+   "mesafe_m": 3.1,
+   "panorama": false,
+   "aday_sayisi": 137,
+   "dosya": "beyoglu-h4.jpg"
+  }
+ },
+ {
+  "id": "beyoglu-h5",
+  "kent": "beyoglu",
+  "tur": "gecit",
+  "ll": [
+   28.981528,
+   41.042918
+  ],
+  "rota_sayisi": 1,
+  "foto": {
+   "goruntu_id": "1153956577340269",
+   "yil": 2020,
+   "mesafe_m": 13.1,
+   "panorama": false,
+   "aday_sayisi": 1,
+   "dosya": "beyoglu-h5.jpg"
+  }
+ },
+ {
+  "id": "beyoglu-h6",
+  "kent": "beyoglu",
+  "tur": "gecit",
+  "ll": [
+   28.972816,
+   41.031106
+  ],
+  "rota_sayisi": 1,
+  "foto": {
+   "goruntu_id": "472811610466471",
+   "yil": 2019,
+   "mesafe_m": 1.9,
+   "panorama": false,
+   "aday_sayisi": 59,
+   "dosya": "beyoglu-h6.jpg"
+  }
+ },
+ {
+  "id": "beyoglu-h7",
+  "kent": "beyoglu",
+  "tur": "gecit",
+  "ll": [
+   28.989875,
+   41.043361
+  ],
+  "rota_sayisi": 1,
+  "foto": {
+   "goruntu_id": "187544849890296",
+   "yil": 2019,
+   "mesafe_m": 0.7,
+   "panorama": false,
+   "aday_sayisi": 14,
+   "dosya": "beyoglu-h7.jpg"
+  }
+ },
+ {
+  "id": "fatih-h1",
+  "kent": "fatih",
+  "tur": "gecit",
+  "ll": [
+   28.958131,
+   41.007477
+  ],
+  "rota_sayisi": 21,
+  "foto": null,
+  "neden": "25 m içinde görüntü yok"
+ },
+ {
+  "id": "fatih-h2",
+  "kent": "fatih",
+  "tur": "gecit",
+  "ll": [
+   28.978014,
+   41.011001
+  ],
+  "rota_sayisi": 21,
+  "foto": {
+   "goruntu_id": "3938595869586837",
+   "yil": 2019,
+   "mesafe_m": 1.0,
+   "panorama": false,
+   "aday_sayisi": 83,
+   "dosya": "fatih-h2.jpg"
+  }
+ },
+ {
+  "id": "fatih-h3",
+  "kent": "fatih",
+  "tur": "gecit",
+  "ll": [
+   28.972371,
+   41.008391
+  ],
+  "rota_sayisi": 21,
+  "foto": {
+   "goruntu_id": "309838097381268",
+   "yil": 2019,
+   "mesafe_m": 4.7,
+   "panorama": false,
+   "aday_sayisi": 70,
+   "dosya": "fatih-h3.jpg"
+  }
+ },
+ {
+  "id": "fatih-h4",
+  "kent": "fatih",
+  "tur": "gecit",
+  "ll": [
+   28.975805,
+   41.014878
+  ],
+  "rota_sayisi": 15,
+  "foto": {
+   "goruntu_id": "108520391688350",
+   "yil": 2019,
+   "mesafe_m": 0.4,
+   "panorama": false,
+   "aday_sayisi": 148,
+   "dosya": "fatih-h4.jpg"
+  }
+ },
+ {
+  "id": "fatih-h5",
+  "kent": "fatih",
+  "tur": "gecit",
+  "ll": [
+   28.964487,
+   41.019757
+  ],
+  "rota_sayisi": 14,
+  "foto": {
+   "goruntu_id": "1122270781574584",
+   "yil": 2019,
+   "mesafe_m": 1.3,
+   "panorama": false,
+   "aday_sayisi": 149,
+   "dosya": "fatih-h5.jpg"
+  }
+ },
+ {
+  "id": "fatih-h6",
+  "kent": "fatih",
+  "tur": "gecit",
+  "ll": [
+   28.961177,
+   41.013304
+  ],
+  "rota_sayisi": 11,
+  "foto": {
+   "goruntu_id": "2999548113648068",
+   "yil": 2019,
+   "mesafe_m": 4.6,
+   "panorama": false,
+   "aday_sayisi": 31,
+   "dosya": "fatih-h6.jpg"
+  }
+ },
+ {
+  "id": "fatih-h7",
+  "kent": "fatih",
+  "tur": "gecit",
+  "ll": [
+   28.954996,
+   41.007131
+  ],
+  "rota_sayisi": 11,
+  "foto": null,
+  "neden": "25 m içinde görüntü yok"
+ },
+ {
+  "id": "fatih-h8",
+  "kent": "fatih",
+  "tur": "gecit",
+  "ll": [
+   28.974282,
+   41.005323
+  ],
+  "rota_sayisi": 4,
+  "foto": {
+   "goruntu_id": "1387436281615139",
+   "yil": 2018,
+   "mesafe_m": 15.4,
+   "panorama": false,
+   "aday_sayisi": 32,
+   "dosya": "fatih-h8.jpg"
+  }
+ },
+ {
+  "id": "kizilay-h1",
+  "kent": "kizilay",
+  "tur": "gecit",
+  "ll": [
+   32.868562,
+   39.90636
+  ],
+  "rota_sayisi": 5,
+  "foto": null,
+  "neden": "25 m içinde görüntü yok"
+ },
+ {
+  "id": "kizilay-h2",
+  "kent": "kizilay",
+  "tur": "gecit",
+  "ll": [
+   32.862275,
+   39.911062
+  ],
+  "rota_sayisi": 5,
+  "foto": null,
+  "neden": "25 m içinde görüntü yok"
+ },
+ {
+  "id": "kizilay-h3",
+  "kent": "kizilay",
+  "tur": "gecit",
+  "ll": [
+   32.861191,
+   39.906926
+  ],
+  "rota_sayisi": 3,
+  "foto": null,
+  "neden": "25 m içinde görüntü yok"
+ },
+ {
+  "id": "kizilay-h4",
+  "kent": "kizilay",
+  "tur": "gecit",
+  "ll": [
+   32.854125,
+   39.92878
+  ],
+  "rota_sayisi": 3,
+  "foto": {
+   "goruntu_id": "1312340942608851",
+   "yil": 2022,
+   "mesafe_m": 11.4,
+   "panorama": false,
+   "aday_sayisi": 15,
+   "dosya": "kizilay-h4.jpg"
+  }
+ },
+ {
+  "id": "kizilay-h5",
+  "kent": "kizilay",
+  "tur": "gecit",
+  "ll": [
+   32.867734,
+   39.926686
+  ],
+  "rota_sayisi": 3,
+  "foto": null,
+  "neden": "25 m içinde görüntü yok"
+ },
+ {
+  "id": "kizilay-h6",
+  "kent": "kizilay",
+  "tur": "gecit",
+  "ll": [
+   32.858112,
+   39.908958
+  ],
+  "rota_sayisi": 2,
+  "foto": null,
+  "neden": "25 m içinde görüntü yok"
+ },
+ {
+  "id": "kizilay-h7",
+  "kent": "kizilay",
+  "tur": "gecit",
+  "ll": [
+   32.860706,
+   39.918924
+  ],
+  "rota_sayisi": 2,
+  "foto": null,
+  "neden": "25 m içinde görüntü yok"
+ },
+ {
+  "id": "kizilay-h8",
+  "kent": "kizilay",
+  "tur": "gecit",
+  "ll": [
+   32.874004,
+   39.936353
+  ],
+  "rota_sayisi": 2,
+  "foto": null,
+  "neden": "25 m içinde görüntü yok"
+ },
+ {
+  "id": "kayseri-h1",
+  "kent": "kayseri",
+  "tur": "gecit",
+  "ll": [
+   35.497796,
+   38.714943
+  ],
+  "rota_sayisi": 1,
+  "foto": null,
+  "neden": "25 m içinde görüntü yok"
+ },
+ {
+  "id": "bursa-h1",
+  "kent": "bursa",
+  "tur": "gecit",
+  "ll": [
+   29.072142,
+   40.190705
+  ],
+  "rota_sayisi": 11,
+  "foto": {
+   "goruntu_id": "1237544443905839",
+   "yil": 2024,
+   "mesafe_m": 4.7,
+   "panorama": false,
+   "aday_sayisi": 49,
+   "dosya": "bursa-h1.jpg"
+  }
+ },
+ {
+  "id": "bursa-h2",
+  "kent": "bursa",
+  "tur": "gecit",
+  "ll": [
+   29.083632,
+   40.197511
+  ],
+  "rota_sayisi": 8,
+  "foto": {
+   "goruntu_id": "508570280268192",
+   "yil": 2019,
+   "mesafe_m": 12.1,
+   "panorama": false,
+   "aday_sayisi": 4,
+   "dosya": "bursa-h2.jpg"
+  }
+ },
+ {
+  "id": "bursa-h3",
+  "kent": "bursa",
+  "tur": "gecit",
+  "ll": [
+   29.085045,
+   40.184143
+  ],
+  "rota_sayisi": 7,
+  "foto": {
+   "goruntu_id": "1416849670282228",
+   "yil": 2026,
+   "mesafe_m": 1.8,
+   "panorama": true,
+   "aday_sayisi": 16,
+   "dosya": "bursa-h3.jpg"
+  }
+ },
+ {
+  "id": "bursa-h4",
+  "kent": "bursa",
+  "tur": "gecit",
+  "ll": [
+   29.057549,
+   40.1901
+  ],
+  "rota_sayisi": 6,
+  "foto": null,
+  "neden": "25 m içinde görüntü yok"
+ },
+ {
+  "id": "bursa-h5",
+  "kent": "bursa",
+  "tur": "gecit",
+  "ll": [
+   29.086441,
+   40.1945
+  ],
+  "rota_sayisi": 6,
+  "foto": null,
+  "neden": "25 m içinde görüntü yok"
+ },
+ {
+  "id": "bursa-h6",
+  "kent": "bursa",
+  "tur": "gecit",
+  "ll": [
+   29.065972,
+   40.191637
+  ],
+  "rota_sayisi": 6,
+  "foto": null,
+  "neden": "25 m içinde görüntü yok"
+ },
+ {
+  "id": "bursa-h7",
+  "kent": "bursa",
+  "tur": "gecit",
+  "ll": [
+   29.073724,
+   40.18761
+  ],
+  "rota_sayisi": 6,
+  "foto": {
+   "goruntu_id": "232462314895648",
+   "yil": 2019,
+   "mesafe_m": 5.5,
+   "panorama": false,
+   "aday_sayisi": 20,
+   "dosya": "bursa-h7.jpg"
+  }
+ },
+ {
+  "id": "bursa-h8",
+  "kent": "bursa",
+  "tur": "gecit",
+  "ll": [
+   29.061529,
+   40.182671
+  ],
+  "rota_sayisi": 3,
+  "foto": {
+   "goruntu_id": "298522805313007",
+   "yil": 2019,
+   "mesafe_m": 4.3,
+   "panorama": false,
+   "aday_sayisi": 22,
+   "dosya": "bursa-h8.jpg"
+  }
+ }
+]

@@ -1,0 +1,1028 @@
+[
+ {
+  "id": "beyoglu-r1",
+  "kent": "beyoglu",
+  "tur": "rota",
+  "ll": [
+   28.97764,
+   41.039951
+  ],
+  "yon": 68,
+  "rota_sayisi": 55,
+  "yol": "",
+  "yt": 3,
+  "kd": 0,
+  "egim": 0.03,
+  "ana": false,
+  "uzunluk": 33
+ },
+ {
+  "id": "beyoglu-r2",
+  "kent": "beyoglu",
+  "tur": "rota",
+  "ll": [
+   28.975908,
+   41.039494
+  ],
+  "yon": 68,
+  "rota_sayisi": 52,
+  "yol": "",
+  "yt": 3,
+  "kd": 0,
+  "egim": 0.008,
+  "ana": false,
+  "uzunluk": 39
+ },
+ {
+  "id": "beyoglu-r3",
+  "kent": "beyoglu",
+  "tur": "rota",
+  "ll": [
+   28.97374,
+   41.038569
+  ],
+  "yon": 81,
+  "rota_sayisi": 48,
+  "yol": "",
+  "yt": 3,
+  "kd": 0,
+  "egim": 0.036,
+  "ana": false,
+  "uzunluk": 94
+ },
+ {
+  "id": "beyoglu-r4",
+  "kent": "beyoglu",
+  "tur": "rota",
+  "ll": [
+   28.977462,
+   41.037294
+  ],
+  "yon": 62,
+  "rota_sayisi": 44,
+  "yol": "Geniş Yokuşu",
+  "yt": 0,
+  "kd": 4,
+  "egim": 0.08,
+  "ana": false,
+  "uzunluk": 56
+ },
+ {
+  "id": "beyoglu-r5",
+  "kent": "beyoglu",
+  "tur": "rota",
+  "ll": [
+   28.98534,
+   41.037647
+  ],
+  "yon": 188,
+  "rota_sayisi": 38,
+  "yol": "",
+  "yt": 3,
+  "kd": 0,
+  "egim": 0.019,
+  "ana": false,
+  "uzunluk": 61
+ },
+ {
+  "id": "beyoglu-r6",
+  "kent": "beyoglu",
+  "tur": "rota",
+  "ll": [
+   28.983608,
+   41.038539
+  ],
+  "yon": 243,
+  "rota_sayisi": 37,
+  "yol": "Aydede Caddesi",
+  "yt": 3,
+  "kd": 0,
+  "egim": 0.069,
+  "ana": false,
+  "uzunluk": 21
+ },
+ {
+  "id": "beyoglu-r7",
+  "kent": "beyoglu",
+  "tur": "rota",
+  "ll": [
+   28.983525,
+   41.035604
+  ],
+  "yon": 146,
+  "rota_sayisi": 31,
+  "yol": "Meşelik Sokağı",
+  "yt": 0,
+  "kd": 4,
+  "egim": 0.012,
+  "ana": false,
+  "uzunluk": 26
+ },
+ {
+  "id": "beyoglu-r8",
+  "kent": "beyoglu",
+  "tur": "rota",
+  "ll": [
+   28.979429,
+   41.027153
+  ],
+  "yon": 256,
+  "rota_sayisi": 30,
+  "yol": "",
+  "yt": 3,
+  "kd": 0,
+  "egim": 0.033,
+  "ana": false,
+  "uzunluk": 46
+ },
+ {
+  "id": "beyoglu-r9",
+  "kent": "beyoglu",
+  "tur": "rota",
+  "ll": [
+   28.978624,
+   41.034038
+  ],
+  "yon": 63,
+  "rota_sayisi": 30,
+  "yol": "İstiklal Caddesi",
+  "yt": 3,
+  "kd": 0,
+  "egim": 0.035,
+  "ana": false,
+  "uzunluk": 35
+ },
+ {
+  "id": "beyoglu-r10",
+  "kent": "beyoglu",
+  "tur": "rota",
+  "ll": [
+   28.96817,
+   41.034151
+  ],
+  "yon": 195,
+  "rota_sayisi": 2,
+  "yol": "Fişekhane Deresi Caddesi",
+  "yt": 0,
+  "kd": 4,
+  "egim": 0.016,
+  "ana": true,
+  "uzunluk": 25
+ },
+ {
+  "id": "beyoglu-g1",
+  "kent": "beyoglu",
+  "tur": "gecit",
+  "ll": [
+   28.98717,
+   41.028868
+  ],
+  "rota_sayisi": 18
+ },
+ {
+  "id": "beyoglu-g2",
+  "kent": "beyoglu",
+  "tur": "gecit",
+  "ll": [
+   28.97914,
+   41.030387
+  ],
+  "rota_sayisi": 12
+ },
+ {
+  "id": "beyoglu-g3",
+  "kent": "beyoglu",
+  "tur": "gecit",
+  "ll": [
+   28.971076,
+   41.0379
+  ],
+  "rota_sayisi": 6
+ },
+ {
+  "id": "beyoglu-g4",
+  "kent": "beyoglu",
+  "tur": "gecit",
+  "ll": [
+   28.982051,
+   41.029533
+  ],
+  "rota_sayisi": 5
+ },
+ {
+  "id": "kizilay-r1",
+  "kent": "kizilay",
+  "tur": "rota",
+  "ll": [
+   32.868411,
+   39.929645
+  ],
+  "yon": 244,
+  "rota_sayisi": 39,
+  "yol": "Dumlupınar Caddesi",
+  "yt": 0,
+  "kd": 4,
+  "egim": 0.051,
+  "ana": true,
+  "uzunluk": 30
+ },
+ {
+  "id": "kizilay-r2",
+  "kent": "kizilay",
+  "tur": "rota",
+  "ll": [
+   32.862086,
+   39.933731
+  ],
+  "yon": 262,
+  "rota_sayisi": 34,
+  "yol": "Talatpaşa Bulvarı",
+  "yt": 0,
+  "kd": 4,
+  "egim": 0.06,
+  "ana": true,
+  "uzunluk": 192
+ },
+ {
+  "id": "kizilay-r3",
+  "kent": "kizilay",
+  "tur": "rota",
+  "ll": [
+   32.863976,
+   39.933808
+  ],
+  "yon": 276,
+  "rota_sayisi": 34,
+  "yol": "Talatpaşa Bulvarı",
+  "yt": 0,
+  "kd": 4,
+  "egim": 0.022,
+  "ana": true,
+  "uzunluk": 35
+ },
+ {
+  "id": "kizilay-r4",
+  "kent": "kizilay",
+  "tur": "rota",
+  "ll": [
+   32.853525,
+   39.932053
+  ],
+  "yon": 151,
+  "rota_sayisi": 33,
+  "yol": "Atatürk Bulvarı",
+  "yt": 0,
+  "kd": 4,
+  "egim": 0.036,
+  "ana": true,
+  "uzunluk": 252
+ },
+ {
+  "id": "kizilay-r5",
+  "kent": "kizilay",
+  "tur": "rota",
+  "ll": [
+   32.854333,
+   39.93058
+  ],
+  "yon": 176,
+  "rota_sayisi": 32,
+  "yol": "Atatürk Bulvarı",
+  "yt": 0,
+  "kd": 4,
+  "egim": 0.036,
+  "ana": true,
+  "uzunluk": 51
+ },
+ {
+  "id": "kizilay-r6",
+  "kent": "kizilay",
+  "tur": "rota",
+  "ll": [
+   32.854193,
+   39.93701
+  ],
+  "yon": 178,
+  "rota_sayisi": 31,
+  "yol": "Atatürk Bulvarı",
+  "yt": 0,
+  "kd": 4,
+  "egim": 0.042,
+  "ana": true,
+  "uzunluk": 23
+ },
+ {
+  "id": "kizilay-r7",
+  "kent": "kizilay",
+  "tur": "rota",
+  "ll": [
+   32.853528,
+   39.934214
+  ],
+  "yon": 200,
+  "rota_sayisi": 29,
+  "yol": "Atatürk Bulvarı",
+  "yt": 0,
+  "kd": 4,
+  "egim": 0.003,
+  "ana": true,
+  "uzunluk": 23
+ },
+ {
+  "id": "kizilay-r8",
+  "kent": "kizilay",
+  "tur": "rota",
+  "ll": [
+   32.866725,
+   39.933428
+  ],
+  "yon": 98,
+  "rota_sayisi": 26,
+  "yol": "Talatpaşa Bulvarı",
+  "yt": 0,
+  "kd": 4,
+  "egim": 0.034,
+  "ana": true,
+  "uzunluk": 132
+ },
+ {
+  "id": "kizilay-r9",
+  "kent": "kizilay",
+  "tur": "rota",
+  "ll": [
+   32.854559,
+   39.942527
+  ],
+  "yon": 3,
+  "rota_sayisi": 25,
+  "yol": "Çankırı Caddesi",
+  "yt": 0,
+  "kd": 4,
+  "egim": 0.007,
+  "ana": true,
+  "uzunluk": 24
+ },
+ {
+  "id": "kizilay-r10",
+  "kent": "kizilay",
+  "tur": "rota",
+  "ll": [
+   32.86034,
+   39.933469
+  ],
+  "yon": 251,
+  "rota_sayisi": 24,
+  "yol": "Talatpaşa Bulvarı",
+  "yt": 0,
+  "kd": 4,
+  "egim": 0.074,
+  "ana": true,
+  "uzunluk": 63
+ },
+ {
+  "id": "kizilay-g1",
+  "kent": "kizilay",
+  "tur": "gecit",
+  "ll": [
+   32.859048,
+   39.927275
+  ],
+  "rota_sayisi": 11
+ },
+ {
+  "id": "kizilay-g2",
+  "kent": "kizilay",
+  "tur": "gecit",
+  "ll": [
+   32.862155,
+   39.915257
+  ],
+  "rota_sayisi": 9
+ },
+ {
+  "id": "kizilay-g3",
+  "kent": "kizilay",
+  "tur": "gecit",
+  "ll": [
+   32.856978,
+   39.923808
+  ],
+  "rota_sayisi": 9
+ },
+ {
+  "id": "kizilay-g4",
+  "kent": "kizilay",
+  "tur": "gecit",
+  "ll": [
+   32.870754,
+   39.9372
+  ],
+  "rota_sayisi": 7
+ },
+ {
+  "id": "trabzon-r1",
+  "kent": "trabzon",
+  "tur": "rota",
+  "ll": [
+   39.723058,
+   41.007744
+  ],
+  "yon": 283,
+  "rota_sayisi": 81,
+  "yol": "Çarşı Camii Sokak",
+  "yt": 3,
+  "kd": 0,
+  "egim": 0.022,
+  "ana": false,
+  "uzunluk": 22
+ },
+ {
+  "id": "trabzon-r2",
+  "kent": "trabzon",
+  "tur": "rota",
+  "ll": [
+   39.723834,
+   41.006451
+  ],
+  "yon": 9,
+  "rota_sayisi": 80,
+  "yol": "Emin Alemdar Sokak",
+  "yt": 3,
+  "kd": 0,
+  "egim": 0.05,
+  "ana": false,
+  "uzunluk": 26
+ },
+ {
+  "id": "trabzon-r3",
+  "kent": "trabzon",
+  "tur": "rota",
+  "ll": [
+   39.721295,
+   41.007989
+  ],
+  "yon": 98,
+  "rota_sayisi": 78,
+  "yol": "Kalkanoğlu Caddesi",
+  "yt": 0,
+  "kd": 4,
+  "egim": 0.022,
+  "ana": false,
+  "uzunluk": 29
+ },
+ {
+  "id": "trabzon-r4",
+  "kent": "trabzon",
+  "tur": "rota",
+  "ll": [
+   39.717486,
+   41.007207
+  ],
+  "yon": 71,
+  "rota_sayisi": 72,
+  "yol": "Kundupoğlu Sokak",
+  "yt": 0,
+  "kd": 4,
+  "egim": 0.07,
+  "ana": false,
+  "uzunluk": 64
+ },
+ {
+  "id": "trabzon-r5",
+  "kent": "trabzon",
+  "tur": "rota",
+  "ll": [
+   39.716546,
+   41.006051
+  ],
+  "yon": 360,
+  "rota_sayisi": 59,
+  "yol": "",
+  "yt": 3,
+  "kd": 0,
+  "egim": 0.032,
+  "ana": false,
+  "uzunluk": 48
+ },
+ {
+  "id": "trabzon-r6",
+  "kent": "trabzon",
+  "tur": "rota",
+  "ll": [
+   39.726926,
+   41.005023
+  ],
+  "yon": 206,
+  "rota_sayisi": 59,
+  "yol": "Şh.Onur Fikret Dülger Caddesi",
+  "yt": 3,
+  "kd": 0,
+  "egim": 0.007,
+  "ana": false,
+  "uzunluk": 44
+ },
+ {
+  "id": "trabzon-r7",
+  "kent": "trabzon",
+  "tur": "rota",
+  "ll": [
+   39.716563,
+   41.004553
+  ],
+  "yon": 13,
+  "rota_sayisi": 58,
+  "yol": "",
+  "yt": 3,
+  "kd": 0,
+  "egim": 0.027,
+  "ana": false,
+  "uzunluk": 125
+ },
+ {
+  "id": "trabzon-r8",
+  "kent": "trabzon",
+  "tur": "rota",
+  "ll": [
+   39.719067,
+   41.007989
+  ],
+  "yon": 102,
+  "rota_sayisi": 57,
+  "yol": "Kalkanoğlu Caddesi",
+  "yt": 0,
+  "kd": 4,
+  "egim": 0.023,
+  "ana": false,
+  "uzunluk": 23
+ },
+ {
+  "id": "trabzon-r9",
+  "kent": "trabzon",
+  "tur": "rota",
+  "ll": [
+   39.73007,
+   41.002889
+  ],
+  "yon": 102,
+  "rota_sayisi": 56,
+  "yol": "Nemlioğlu Sokak",
+  "yt": 0,
+  "kd": 4,
+  "egim": 0.034,
+  "ana": false,
+  "uzunluk": 38
+ },
+ {
+  "id": "trabzon-r10",
+  "kent": "trabzon",
+  "tur": "rota",
+  "ll": [
+   39.725762,
+   41.006078
+  ],
+  "yon": 1,
+  "rota_sayisi": 46,
+  "yol": "Cumhuriyet Caddesi",
+  "yt": 0,
+  "kd": 4,
+  "egim": 0.002,
+  "ana": false,
+  "uzunluk": 34
+ },
+ {
+  "id": "trabzon-g1",
+  "kent": "trabzon",
+  "tur": "gecit",
+  "ll": [
+   39.727575,
+   40.999729
+  ],
+  "rota_sayisi": 32
+ },
+ {
+  "id": "trabzon-g2",
+  "kent": "trabzon",
+  "tur": "gecit",
+  "ll": [
+   39.719797,
+   41.002958
+  ],
+  "rota_sayisi": 19
+ },
+ {
+  "id": "trabzon-g3",
+  "kent": "trabzon",
+  "tur": "gecit",
+  "ll": [
+   39.730159,
+   41.006002
+  ],
+  "rota_sayisi": 13
+ },
+ {
+  "id": "trabzon-g4",
+  "kent": "trabzon",
+  "tur": "gecit",
+  "ll": [
+   39.73034,
+   41.007882
+  ],
+  "rota_sayisi": 3
+ },
+ {
+  "id": "bolu-r1",
+  "kent": "bolu",
+  "tur": "rota",
+  "ll": [
+   31.616462,
+   40.735919
+  ],
+  "yon": 38,
+  "rota_sayisi": 19,
+  "yol": "",
+  "yt": 0,
+  "kd": 4,
+  "egim": 0.049,
+  "ana": false,
+  "uzunluk": 62
+ },
+ {
+  "id": "bolu-r2",
+  "kent": "bolu",
+  "tur": "rota",
+  "ll": [
+   31.633406,
+   40.73508
+  ],
+  "yon": 355,
+  "rota_sayisi": 17,
+  "yol": "",
+  "yt": 0,
+  "kd": 4,
+  "egim": 0.016,
+  "ana": false,
+  "uzunluk": 45
+ },
+ {
+  "id": "bolu-r3",
+  "kent": "bolu",
+  "tur": "rota",
+  "ll": [
+   31.613184,
+   40.739111
+  ],
+  "yon": 41,
+  "rota_sayisi": 17,
+  "yol": "",
+  "yt": 3,
+  "kd": 0,
+  "egim": 0.003,
+  "ana": false,
+  "uzunluk": 44
+ },
+ {
+  "id": "bolu-r4",
+  "kent": "bolu",
+  "tur": "rota",
+  "ll": [
+   31.609855,
+   40.735004
+  ],
+  "yon": 239,
+  "rota_sayisi": 14,
+  "yol": "Çukur Çeşme Sokak",
+  "yt": 0,
+  "kd": 4,
+  "egim": 0.007,
+  "ana": false,
+  "uzunluk": 52
+ },
+ {
+  "id": "bolu-r5",
+  "kent": "bolu",
+  "tur": "rota",
+  "ll": [
+   31.61185,
+   40.745784
+  ],
+  "yon": 178,
+  "rota_sayisi": 13,
+  "yol": "Dodurga Caddesi",
+  "yt": 0,
+  "kd": 4,
+  "egim": 0.004,
+  "ana": false,
+  "uzunluk": 27
+ },
+ {
+  "id": "bolu-r6",
+  "kent": "bolu",
+  "tur": "rota",
+  "ll": [
+   31.610772,
+   40.733245
+  ],
+  "yon": 90,
+  "rota_sayisi": 12,
+  "yol": "İzzet Baysal Caddesi",
+  "yt": 0,
+  "kd": 4,
+  "egim": 0.036,
+  "ana": true,
+  "uzunluk": 41
+ },
+ {
+  "id": "bolu-r7",
+  "kent": "bolu",
+  "tur": "rota",
+  "ll": [
+   31.615096,
+   40.736853
+  ],
+  "yon": 103,
+  "rota_sayisi": 12,
+  "yol": "",
+  "yt": 0,
+  "kd": 4,
+  "egim": 0.008,
+  "ana": false,
+  "uzunluk": 80
+ },
+ {
+  "id": "bolu-r8",
+  "kent": "bolu",
+  "tur": "rota",
+  "ll": [
+   31.598891,
+   40.739017
+  ],
+  "yon": 351,
+  "rota_sayisi": 12,
+  "yol": "",
+  "yt": 0,
+  "kd": 4,
+  "egim": 0.017,
+  "ana": true,
+  "uzunluk": 57
+ },
+ {
+  "id": "bolu-r9",
+  "kent": "bolu",
+  "tur": "rota",
+  "ll": [
+   31.617814,
+   40.733693
+  ],
+  "yon": 145,
+  "rota_sayisi": 12,
+  "yol": "",
+  "yt": 0,
+  "kd": 4,
+  "egim": 0.024,
+  "ana": false,
+  "uzunluk": 45
+ },
+ {
+  "id": "bolu-r10",
+  "kent": "bolu",
+  "tur": "rota",
+  "ll": [
+   31.630434,
+   40.734781
+  ],
+  "yon": 73,
+  "rota_sayisi": 11,
+  "yol": "",
+  "yt": 0,
+  "kd": 4,
+  "egim": 0.006,
+  "ana": false,
+  "uzunluk": 84
+ },
+ {
+  "id": "bolu-g1",
+  "kent": "bolu",
+  "tur": "gecit",
+  "ll": [
+   31.599155,
+   40.736222
+  ],
+  "rota_sayisi": 8
+ },
+ {
+  "id": "bolu-g2",
+  "kent": "bolu",
+  "tur": "gecit",
+  "ll": [
+   31.609992,
+   40.730695
+  ],
+  "rota_sayisi": 7
+ },
+ {
+  "id": "bolu-g3",
+  "kent": "bolu",
+  "tur": "gecit",
+  "ll": [
+   31.631686,
+   40.735788
+  ],
+  "rota_sayisi": 6
+ },
+ {
+  "id": "bolu-g4",
+  "kent": "bolu",
+  "tur": "gecit",
+  "ll": [
+   31.605588,
+   40.730677
+  ],
+  "rota_sayisi": 4
+ },
+ {
+  "id": "kayseri-r1",
+  "kent": "kayseri",
+  "tur": "rota",
+  "ll": [
+   35.484993,
+   38.710152
+  ],
+  "yon": 223,
+  "rota_sayisi": 32,
+  "yol": "",
+  "yt": 0,
+  "kd": 4,
+  "egim": 0.013,
+  "ana": true,
+  "uzunluk": 25
+ },
+ {
+  "id": "kayseri-r2",
+  "kent": "kayseri",
+  "tur": "rota",
+  "ll": [
+   35.471568,
+   38.72411
+  ],
+  "yon": 11,
+  "rota_sayisi": 27,
+  "yol": "6008. Caddesi",
+  "yt": 0,
+  "kd": 4,
+  "egim": 0.008,
+  "ana": false,
+  "uzunluk": 23
+ },
+ {
+  "id": "kayseri-r3",
+  "kent": "kayseri",
+  "tur": "rota",
+  "ll": [
+   35.483167,
+   38.709845
+  ],
+  "yon": 260,
+  "rota_sayisi": 25,
+  "yol": "Kartal Bulvarı",
+  "yt": 0,
+  "kd": 4,
+  "egim": 0.02,
+  "ana": true,
+  "uzunluk": 45
+ },
+ {
+  "id": "kayseri-r4",
+  "kent": "kayseri",
+  "tur": "rota",
+  "ll": [
+   35.486702,
+   38.711304
+  ],
+  "yon": 248,
+  "rota_sayisi": 24,
+  "yol": "Deliklitaş Caddesi",
+  "yt": 0,
+  "kd": 4,
+  "egim": 0.015,
+  "ana": true,
+  "uzunluk": 147
+ },
+ {
+  "id": "kayseri-r5",
+  "kent": "kayseri",
+  "tur": "rota",
+  "ll": [
+   35.489972,
+   38.717013
+  ],
+  "yon": 101,
+  "rota_sayisi": 22,
+  "yol": "İnönü Bulvarı",
+  "yt": 0,
+  "kd": 4,
+  "egim": 0.008,
+  "ana": true,
+  "uzunluk": 34
+ },
+ {
+  "id": "kayseri-r6",
+  "kent": "kayseri",
+  "tur": "rota",
+  "ll": [
+   35.492476,
+   38.718459
+  ],
+  "yon": 237,
+  "rota_sayisi": 18,
+  "yol": "Nuh Naci Yazgan Caddesi",
+  "yt": 0,
+  "kd": 4,
+  "egim": 0.007,
+  "ana": true,
+  "uzunluk": 66
+ },
+ {
+  "id": "kayseri-r7",
+  "kent": "kayseri",
+  "tur": "rota",
+  "ll": [
+   35.480553,
+   38.719556
+  ],
+  "yon": 275,
+  "rota_sayisi": 18,
+  "yol": "Yunus Emre Caddesi",
+  "yt": 0,
+  "kd": 4,
+  "egim": 0.008,
+  "ana": false,
+  "uzunluk": 112
+ },
+ {
+  "id": "kayseri-r8",
+  "kent": "kayseri",
+  "tur": "rota",
+  "ll": [
+   35.490049,
+   38.712071
+  ],
+  "yon": 249,
+  "rota_sayisi": 17,
+  "yol": "Deliklitaş Caddesi",
+  "yt": 0,
+  "kd": 4,
+  "egim": 0.015,
+  "ana": true,
+  "uzunluk": 55
+ },
+ {
+  "id": "kayseri-g1",
+  "kent": "kayseri",
+  "tur": "gecit",
+  "ll": [
+   35.473549,
+   38.719929
+  ],
+  "rota_sayisi": 15
+ },
+ {
+  "id": "kayseri-g2",
+  "kent": "kayseri",
+  "tur": "gecit",
+  "ll": [
+   35.481322,
+   38.716182
+  ],
+  "rota_sayisi": 6
+ },
+ {
+  "id": "kayseri-g3",
+  "kent": "kayseri",
+  "tur": "gecit",
+  "ll": [
+   35.47828,
+   38.721125
+  ],
+  "rota_sayisi": 1
+ },
+ {
+  "id": "kayseri-g4",
+  "kent": "kayseri",
+  "tur": "gecit",
+  "ll": [
+   35.499046,
+   38.724738
+  ],
+  "rota_sayisi": 1
+ },
+ {
+  "id": "kayseri-alt-gecit",
+  "kent": "kayseri",
+  "tur": "ozel",
+  "ll": [
+   35.48771,
+   38.72166
+  ],
+  "not": "Cumhuriyet Meydanı alt geçit merdiveni; yer üstü geçiş var mı?"
+ }
+]

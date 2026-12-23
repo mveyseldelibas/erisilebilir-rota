@@ -4,9 +4,10 @@ Kime göre yürüme rotası: tekerlekli sandalye, yaşlı ya da yavaş yürüyen
 eğimi açık bir yükseklik modelinden, kaldırım ve zemin bilgisini OpenStreetMap'ten alır. Kaldırım verisi olmayan yerleri
 gizlemez; haritada ve rota üzerinde **kesikli çizgiyle "veri yok"** diye gösterir.
 
-Beş pilot bölge var: **İstanbul Beyoğlu–Karaköy** ve **Kadıköy–Moda**, **Ankara Kızılay–Ulus**, **İzmir Konak–Alsancak** ve
-**Adapazarı merkez**. Hem yokuşlu, merdivenli yerler hem düz yerler var; OSM'de kaldırım bilgisinin iyi işlendiği yerler de neredeyse hiç
-olmadığı yerler de var. Rotanın işe yaradığı yeri de, verinin yetmediği yeri de göstermek için böyle seçildi.
+**83 bölge** var: **81 ilin hepsinin merkezi** (il merkezinin çevresinde yaklaşık 4 × 4 km) ve elle seçilmiş beş büyükşehir bölgesi:
+**İstanbul Beyoğlu–Karaköy** ve **Kadıköy–Moda**, **Ankara Kızılay–Ulus**, **İzmir Konak–Alsancak**, **Adapazarı merkez**. Ankara, İzmir ve
+Sakarya'nın merkezi bu beş bölgenin içinde kaldığı için ayrıca eklenmedi; İstanbul'un merkezi **Fatih–Sultanahmet** oldu.
+İlk beş bölge, rotanın işe yaradığı yeri de verinin yetmediği yeri de göstermek için seçilmişti; 23 Aralık'ta aynı kodla 81 il merkezine yayıldı.
 
 - Harita: https://huggingface.co/spaces/mvdelibas/erisilebilir-rota
 - Kod: https://github.com/mveyseldelibas/erisilebilir-rota
@@ -18,6 +19,7 @@ olmadığı yerler de var. Rotanın işe yaradığı yeri de, verinin yetmediği
 1. **Nereden:** adres yazarsınız (sokak, cadde, cami, okul, eczane, durak, semt; OSM'de varsa kapı numarası), **📍 Konumum** ile
    bulunduğunuz yeri kullanırsınız ya da haritaya tıklarsınız. **Nereye:** aynı şekilde yazarsınız ya da 🗺️ ile haritadan seçersiniz.
    İşaretler sürüklenebilir. Her bölgede 6–7 hazır örnek rota da var.
+   Bölge listeden seçilir; harita uzaklaşınca her bölge mor bir noktayla görünür, noktaya ya da kesikli çerçevenin içine tıklamak o bölgeyi açar.
 2. Seçtiğiniz profile göre rota çizilir; karşılaştırma için standart (en kısa) rota gri kesikli görünür.
 3. **Yokuşta seçenekler.** Profil rotası dik kesimi cezalandırır ama yasaklamaz. Rotada tekerlekli için %12'den, yaşlı ve bebek arabası
    için %15'ten dik bir kesim varsa sayfa daha düz yolları da arar ve yan yana gösterir: **en kısa**, **dengeli** (en çok %40 uzun),
@@ -33,7 +35,7 @@ olmadığı yerler de var. Rotanın işe yaradığı yeri de, verinin yetmediği
 
 Sayfa tamamen statiktir; rota tarayıcıda hesaplanır (Dijkstra, `web/rota.js`). **Adres araması da tarayıcıda**, bölge dosyasındaki
 dizinde yapılır (`web/veri/<bölge>_ara.json`); yazdığınız adres ve konumunuz hiçbir sunucuya gitmez. Konum yalnız 📍'ye basınca,
-tarayıcının izniyle alınır. Konumunuz bu beş bölgenin dışındaysa sayfa bunu ve en yakın bölgeyi söyler.
+tarayıcının izniyle alınır. Konumunuz bir bölgenin içindeyse o bölge kendiliğinden açılır; hiçbirinin içinde değilse sayfa bunu ve en yakın bölgeyi söyler.
 
 ## Profiller
 
@@ -50,7 +52,8 @@ Her profil yol uzunluğunu çarpanlarla "algılanan mesafeye" çevirir. Çarpanl
 | Turnike, kollu kapı vb. | kapalı | — | kapalı |
 | Yürüme hızı (süre için) | 0,9 m/sn | 0,8 m/sn | 1,0 m/sn |
 
-Her profilde otoyol, metrobüs/otobüs yolu, `foot=no` ya da `access=private` yollar ve kaldırımı etiketlenmemiş 150 m'den uzun araç tünelleri kapalıdır.
+Her profilde otoyol, metrobüs/otobüs yolu, `foot=no` ya da `access=private` yollar, kaldırımı etiketlenmemiş 150 m'den uzun araç tünelleri
+ve kaldırımı etiketlenmemiş `highway=trunk` yollar kapalıdır. Sonuncusu bazı il merkezlerinde rotayı kesiyor (aşağıda Kayseri).
 "Kaldırım bilgisi yok" için ceza bilerek küçük tutuldu: bilinmeyen bir kaldırımı yok saymak rotayı gereksiz yere uzatıyordu
 (ilk sürümde ana caddelerde ×2 idi; Adapazarı'nda rotalar ortanca %2 uzuyor ve çoğu ara sokağa kaçıyordu).
 
@@ -104,6 +107,70 @@ Her bölgede kuş uçuşu 400–1500 m arası 600 rastgele (tohumlu) başlangı�
   "merdivensiz yol yok" oranı o yüzden %10,7, ek yol ortancası +583 m çıkmıştı.
 - Adapazarı'nda profiller arasında neredeyse fark yok: düz bir şehirde rotayı değiştirecek bilgi kaldırım ve zemin verisi olurdu, o da yok.
 
+## 81 il merkezi (23 Aralık)
+
+Her il için OSM'deki il sınırının merkez düğümü (`admin_centre`) alındı, çevresine 0,05° × 0,038° (yaklaşık 4,2 × 4,2 km) kutu çizildi
+ve beş pilottaki kodun aynısı çalıştırıldı: yaya ağı, eğim, arama dizini, otomatik seçilmiş 6 örnek rota ve 600 çiftlik rota ölçümü.
+78 yeni bölgenin hepsi tek seferde, hatasız üretildi. Sayfada 83 bölgenin bütün örnekleri üç profille denendi (1.479 rota): hepsinde rota çıktı.
+Bölge bölge tablo: [`sonuc/bolgeler_ozet.md`](sonuc/bolgeler_ozet.md) (CSV: `sonuc/bolgeler_ozet.csv`).
+
+- **Kaldırım bilgisi çoğu ilde hiç yok.** 78 il merkezinin 44'ünde tek bir araç yolunda bile kaldırım var/yok etiketi yok; 62'sinde pay %1'in altında.
+  %5'i geçenler: Bursa %22,5, Fatih %20,4, Kırklareli %13,3, Batman %11,1, Edirne %6,7, Kayseri %5,1. Bu illerde rota yalnız yol ağına ve eğime bakıyor,
+  sayfa da bunu kesikli çizgiyle gösteriyor.
+- **Merdiven.** En kısa rotası merdivenden geçen çift oranı Kocaeli (İzmit) merkezde %53,3, Fatih'te %49,5, Bursa'da %41,8, Artvin ve Trabzon'da %40,8.
+  İl merkezlerinin ortancası %2,6.
+- **Merdivensiz yol yok.** Kayseri'de çiftlerin %27,8'inde tekerlekli sandalyeyle gidilebilen yol çıkmadı. 400 çiftlik ayrı bir bakışta bunların
+  116'sının 116'sı yalnız merdiven yüzünden ve 109'unu tek bir merdiven kesiyor: Cumhuriyet Meydanı'ndaki yaya alt geçidinin merdiveni.
+  Meydanın çevresindeki ana yollar OSM'de `highway=trunk` ve kaldırım etiketi yok; sayfa bunları yayaya kapalı saydığı için yer üstünden geçiş
+  kalmıyor. Gerçekte yer üstü geçiş var mı, yoksa bu bir veri boşluğu mu, buradan ayırt edemiyoruz. Öteki illerde bu oran %10'un altında (ortanca %0,3).
+- **Yokuş.** Tekerlekli rotada %12'den dik kesim kalan çift oranı Artvin'de %100, Bitlis %98, Tunceli ve Şırnak %97, Gümüşhane %94, Mardin %93,
+  Zonguldak %93, Hakkâri %92. Bu kentlerde yürünebilir yolların %78–93'ü modelde %8'den dik görünüyor. Dar vadilerde uydu yüzey modeli eğimi
+  abartabilir; yine de bu bölgelerde "daha düz yol" çoğu zaman yok, sayfa bunu açıkça yazıyor. 24 il merkezinde bu oran %2'nin altında
+  (Konya, Adana, Mersin, Kars, Iğdır gibi düz kentler).
+- **Örnek rotalar otomatik seçildi** (`kod/ornek_uret.js`): arama dizinindeki hastane, belediye, cami, müze, istasyon, park gibi adlı yerlerden,
+  kuş uçuşu 450–1.700 m arası, dört profilde de rotası olan çiftler. Önce en kısa yolu merdivenli ya da dik olup tekerlekli rotanın ayrıldığı
+  çiftler alınıyor. Adlar OSM'den geldiği gibi; yer yer yanlış etiketli ya da İngilizce adlar var.
+
+## Güvenlik denetimi (23 Aralık)
+
+`kod/denetim.js`: 83 bölgenin her birinde 300 rastgele çift, tekerlekli sandalye profili (24.900 rota). Sonuç `sonuc/denetim.json`.
+
+- **Kural ihlali yok:** hiçbir rotada rampasız merdiven, turnike, kollu kapı, `wheelchair=no` ya da yayaya kapalı yol yok. Yani kod söylediğini yapıyor.
+- **Geçidi bilinmeyen ana cadde geçişi:** rotaların ortanca %25'i en az bir yerde ana caddeyi (primary/secondary/trunk) OSM'de yaya geçidi
+  çizilmemiş bir kavşakta karşıya geçiyor (Manisa %52, Aydın %52, Fatih %38, Trabzon %31; Beyoğlu %22, Kızılay %14). Işığı, çizgisi, rampası olup olmadığını
+  bilemiyoruz. Sayfa bu noktaları haritada sarı noktayla gösterip panelde uyarıyor. (Sayılar, aşağıdaki fotoğraf denetiminden sonra düzeltildi:
+  ana caddenin kavşakta bittiği T kavşaklar da sayılıyordu; artık yalnız ana caddenin kavşağın iki yanında sürdüğü yerler sayılıyor.)
+- **Kaldırımı bilinmeyen yol:** rotanın araç yolundan geçen kısmının ortanca %95'inde kaldırım olup olmadığı OSM'de yok; rota uzunluğunun ortanca %22'si
+  kaldırımı bilinmeyen ana caddeler boyunca. Sayfa bunu kesikli çizgiyle gösteriyor ama boşluğu kapatamıyor.
+
+- **Tahmini eğim ile bilinmeyen yol arasında:** kısa rota %12 sınırını yalnız uydu modelinin hata payı kadar (en çok 3 puan) aşıyorsa ve
+  daha düz seçenek kaldırımı bilinmeyen yollara çok daha fazla giriyorsa (25 puandan fazla), sayfa artık kısa rotayı tutuyor ve nedenini yazıyor.
+  Trabzon'da bir örnekte "daha düz" yol 2,35 km'nin %89'unda kaldırımı bilinmeyen yollardan geçiyordu; kısa yol 1,76 km'nin %77'sini çizilmiş kaldırım ve yaya yolundan gidiyordu.
+- **Telefon (390 px, yavaş mobil ağ, dokunma):** sayfa 10–13 sn'de açılıyor (bölge başına 0,6–1,1 MB). Konum → hedef yaz → öneriye dokun → rota akışı
+  baştan sona denendi. Düzeltilenler: öneriye dokunma ve ekran okuyucunun tıklaması seçimi kaçırıyordu; yazılar 11–13 px'ten 14–16 px'e, düğmeler en az 44 px'e çıktı;
+  rota bulununca panel kendiliğinden özete kayıyor. Gerçek bir telefonda ve ekran okuyucuyla henüz denenmedi.
+
+### Sokak fotoğraflarıyla nokta denetimi
+
+`kod/saha_ornek.js` ve `sonuc/saha_ornek2.json`: 6 bölgede (Beyoğlu, Fatih, Kızılay, Trabzon, Bolu, Kayseri, Bursa'dan da geçişler) tekerlekli sandalye
+rotalarının kaldırımı bilinmeyen yollarından ve geçidi çizilmemiş ana cadde geçişlerinden 109 nokta seçildi. `kod/saha_foto.py` her nokta için
+25 m içindeki en uygun Mapillary fotoğrafını buldu (53 nokta; Trabzon ve Bolu'da kapsama çok az). Fotoğraflara **yapay zekâ (Claude) baktı**,
+her noktaya tek fotoğraf; sahada doğrulanmadı. Etiketler `sonuc/saha_denetim.json`'da; görüntüler yeniden yayımlanmadı, yalnız kimlikleri yazıldı.
+
+- **Rota noktaları (25 fotoğraf, 21'i değerlendirilebildi; 4'ü gece, bulanık ya da başka yöne bakıyor):** hiçbirinde OSM'de olmayan merdiven ya da basamak görünmedi.
+  20'sinde kaldırım ya da yaya alanı var (OSM'de "veri yok" olan yollar dahil). 3 nokta sorunlu: Beyoğlu'nda parke taşı döşeli, kaldırımı dar ve dubalı bir sokak;
+  Beyoğlu'nda kaldırıma park etmiş araç; Bolu'da kaldırımı olmayan, araçla paylaşılan demiryolu alt geçidi.
+- **Geçiş noktaları (25 fotoğraf, 16'sı değerlendirilebildi):** yalnız 1'inde (Kayseri) trafik ışığı görünüyor; 15'inde fotoğrafta çizgili geçit ya da ışık yok.
+  5'i açıkça zor: geçit çizgisi olmayan geniş caddeler, tramvay hattı ve dubalar, köşede yüksek bordür; Beyoğlu'nda bir yerde yayalar bebek arabasıyla yol kenarında bekliyor,
+  yakındaki üst geçit merdivenli. Sarı nokta uyarısı bu yüzden yerinde.
+- Denetim sırasında bir tanım hatası da çıktı: ana caddenin bittiği T kavşaklar da "geçiş" sayılıyordu (fotoğrafta yol kenarı korkuluğu görünen nokta).
+  `rota.js` ve `denetim.js` düzeltildi, 3 nokta geçiş listesinden düştü.
+- **Sınır:** fotoğrafların 39/50'si 2019 ya da daha eski, hiçbiri sokağı yaya gözüyle tam göstermiyor (çoğu araç camından). Bordür yüksekliği, rampa eğimi ve
+  kaldırım genişliği fotoğraftan güvenilir okunamıyor. Bu bir saha doğrulaması değil, kaba bir sağlamadır.
+
+Okuma: rota OSM'deki merdivenlerden ve uydu modelinin gösterdiği yokuşlardan kaçınmakta güvenilir; kaldırımın varlığı, bordür rampası ve
+geçitler konusunda çoğu ilde kör. OSM'de çizilmemiş bir merdiven ya da yüksek bordür rotada kalabilir.
+
 ## Eğim nereden geliyor, ne kadar güvenilir
 
 Eğim **Copernicus GLO-30**'dan (30 m, açık lisans) hesaplanıyor. GLO-30 bir yüzey modelidir: bina ve ağaç tepelerini de içerir,
@@ -126,11 +193,12 @@ basamak modelde görünmez. Daha iyi bir yer modeli (açık lidar ya da belediye
 
 ## Sınırlar
 
-- **Saha doğrulaması yok.** Rotalar bir kişiyle, sandalyeyle ya da arabayla yürünmedi.
+- **Saha doğrulaması yok.** Rotalar bir kişiyle, sandalyeyle ya da arabayla yürünmedi. Yalnız 50 noktada eski sokak fotoğraflarıyla kaba bir sağlama yapıldı (yukarıda).
 - Kaldırım genişliği, park etmiş araç, kaldırımdaki direk ve ağaç, rampaların ve asansörlerin çalışıp çalışmadığı bilinmiyor.
 - "Veri yok" çizgileri, kaldırımın olmadığı anlamına gelmez; yalnız OSM'de yazmadığı anlamına gelir.
 - Yaya geçitlerinde bordürün alçak olup olmadığı çoğu yerde bilinmiyor (beş bölgede toplam 103 etiket).
-- Adres araması OSM'deki adlarla sınırlı. Kapı numarası çoğu sokakta yok; sokak seçilince sokağın ortası alınır. Bölge dışındaki bir adres bulunmaz.
+- Adres araması OSM'deki adlarla sınırlı. Kapı numarası çoğu sokakta yok; sokak seçilince sokağın ortası alınır. Arama yalnız açık bölgede yapılır; başka ildeki bir adres için önce o bölge seçilmeli.
+- İl merkezi bölgeleri merkezin çevresinde yaklaşık 4 × 4 km; büyük kentlerin yalnız ortası kapsanıyor.
 - Toplu taşıma, füniküler, asansör ve rampa bağlantıları rotaya katılmadı.
 - Profil çarpanları sezgisel; engelli bireylerle ya da derneklerle birlikte ayarlanmadı. Geri bildirim bu yüzden önemli.
 
@@ -140,12 +208,18 @@ basamak modelde görünmez. Daha iyi bir yer modeli (açık lidar ya da belediye
 - `kod/ag_kur.py`: yaya ağı, kenar başına kaldırım durumu, zemin, merdiven, bordür ve DEM eğimi → `web/veri/<bölge>.json`, `sonuc/kapsam_<bölge>.json`.
 - `kod/adres_cek.py`: çevrimdışı arama dizini → `web/veri/<bölge>_ara.json` (yol adları; il bina ve yer GeoParquet'inden ad ve adres; `--pbf` ile PBF'teki adlı ve adresli düğümler: eczane, durak, hastane…).
 - `kod/olc.js`: rota ölçümü → `sonuc/olcum.json` (`node kod/olc.js 600`).
-- `kod/cek.py`: başsız Chrome ile ekran görüntüsü ve tanıtım kareleri; `python kod/cek.py ara yerel medya/dene` arama, konum, haritadan seçme ve rota seçeneklerini dener (sayfayı kendi içinde 127.0.0.1'de sunar).
+- `kod/cek.py`: başsız Chrome ile ekran görüntüsü ve tanıtım kareleri; `python kod/cek.py ara yerel medya/dene` arama, konum, haritadan seçme ve rota seçeneklerini dener, `python kod/cek.py bolgeler yerel medya/bolgeler_dene` 83 bölgenin bütün örneklerini üç profille çözer (sayfayı kendi içinde 127.0.0.1'de sunar).
+- `kod/il_merkez_cek.py`: 81 il merkezinin konumu (OSM il sınırının `admin_centre` düğümü) → `kod/il_merkezleri.json`. `kod/pilotlar.py` bunlardan bölge kutularını kurar.
+- `kod/hepsi.py`: il merkezi bölgelerini sırayla üretir (`osm_cek.py` 6'şar il, sonra `ag_kur.py`); yarıda kalırsa aynı komutla sürer.
+- `kod/bolge_yaz.py` → `web/veri/bolgeler.json` (sayfanın bölge listesi), `kod/ornek_uret.js` → aynı dosyaya örnek rotalar (elle seçilenler `kod/ornek_elle.json`), `kod/ozet_yaz.py` → `sonuc/bolgeler_ozet.*`.
+- `kod/denetim.js`: güvenlik denetimi → `sonuc/denetim.json`. `kod/saha_ornek.js` denetim noktalarını seçer, `kod/saha_foto.py [girdi] [çıktı]` Mapillary'den
+  küçük resimleri `veri/saha_foto/` altına indirir (istemci `ER_MAPILLARY` klasöründen, erişim anahtarı ortamdan; ikisi de depoya girmez).
 - `web/`: statik sayfa (MapLibre GL, OpenFreeMap altlığı). `python -m http.server -d web` ile açılır.
 
 Girdi yolları ortam değişkenleriyle verilir: `ER_PBF` (Geofabrik `turkey-latest.osm.pbf`), `ER_IL_YOL` (il başına yol GeoParquet'i; yalnız kutudaki yol kimliklerini seçmek için), `ER_IL` (il başına `bina/` ve `dugum_ll/` GeoParquet'i, arama dizini için), `ER_ZEMIN` (il başına `yukseklik.tif`, Copernicus GLO-30). Varsayılanlar `veri/` altında.
 
-Yeni bir bölge eklemek için `kod/pilotlar.py`'ye kutu yazıp `osm_cek.py`, `ag_kur.py`, `adres_cek.py --pbf` ve `olc.js`'yi sırayla çalıştırmak, sonra bölgeyi `web/index.html`'deki `PILOTLAR` listesine eklemek yeterli.
+Yeni bir bölge eklemek için `kod/pilotlar.py`'ye kutu yazıp `hepsi.py <bölge>`, `adres_cek.py --pbf <bölge>`, `bolge_yaz.py`, `node ornek_uret.js` ve `node olc.js 600 <bölge>`'yi sırayla çalıştırmak yeterli; sayfa bölgeyi `bolgeler.json`'dan okur.
+78 il merkezinin hepsi bu bilgisayarda yaklaşık 10 dakikada üretildi (ağ 5 dk, arama dizini ~3 dk, ölçüm 1 dk); `web/veri/` toplam 44 MB.
 
 ## Kaynaklar ve lisans
 
@@ -162,8 +236,8 @@ an older or slow walker, or someone pushing a stroller. It avoids `highway=steps
 and reads sidewalk, surface, kerb and incline tags from OpenStreetMap. Where OSM has no sidewalk information, the map and the route
 say so with a dashed line instead of pretending the street is fine.
 
-Five pilot areas: **Beyoğlu–Karaköy** and **Kadıköy–Moda** in Istanbul, **Kızılay–Ulus** in Ankara, **Konak–Alsancak** in Izmir and
-**central Adapazarı**. You can type a start and destination (street, mosque, school, pharmacy, stop, neighbourhood; house numbers where OSM has them),
+**83 areas:** the centre of **every one of Turkey's 81 provinces** (about 4 × 4 km around the provincial seat), plus hand-picked
+**Beyoğlu–Karaköy** and **Kadıköy–Moda** in Istanbul, **Kızılay–Ulus** in Ankara, **Konak–Alsancak** in Izmir and **central Adapazarı**. You can type a start and destination (street, mosque, school, pharmacy, stop, neighbourhood; house numbers where OSM has them),
 use your current location, or click the map. Search runs in the browser against a small per-area index, so neither the address nor the location
 leaves the page. Routing also runs in the browser (Dijkstra over a compact edge list); there is no server.
 
@@ -173,7 +247,11 @@ balanced (at most 40% longer) and flattest (the path that minimises the steepest
 the flatter one is selected automatically (up to 3.5× the length) and the reason is stated; if even the flattest path has a steep segment, the page says so.
 
 **What the data looks like.** Share of road length with any `sidewalk*` tag: 25.6% Beyoğlu, 19.9% Kadıköy, 13.6% Kızılay, 3.4% Konak,
-**0% Adapazarı**. Beyoğlu has 338 mapped stairway segments (7.3 km); only 4 carry `ramp:wheelchair=yes`.
+**0% Adapazarı**. Beyoğlu has 338 mapped stairway segments (7.3 km); only 4 carry `ramp:wheelchair=yes`. Across the 78 added provincial centres,
+**44 have no sidewalk tag on a single road** and 62 are under 1%; only Bursa (22.5%), Fatih (20.4%), Kırklareli, Batman, Edirne and Kayseri exceed 5%.
+In Kayseri 27.8% of pairs have no step-free path; almost all of them hinge on one underpass staircase, because the surrounding trunk roads carry no sidewalk tag
+and the router treats untagged trunk roads as closed to pedestrians. In the steep towns (Artvin, Bitlis, Tunceli, Şırnak, Gümüşhane, Mardin, Zonguldak, Hakkâri)
+over 90% of wheelchair routes still contain a segment steeper than 12%. Per-area table: `sonuc/bolgeler_ozet.md`.
 
 **What routing shows** (600 random origin–destination pairs per area, 400–1500 m apart, same code as the page, re-run on 8 December):
 - Shortest walking routes include stairs in 53.7% of pairs in Beyoğlu, 44.5% in Kızılay, 36.5% in Kadıköy, 30.3% in Konak. Avoiding them costs
@@ -186,7 +264,12 @@ the flatter one is selected automatically (up to 3.5× the length) and the reaso
 **How good is the slope?** GLO-30 is a surface model (it includes rooftops) with 1 m vertical resolution. A grey opening (≈150 m) plus light smoothing
 cuts the share of flat Adapazarı streets that look steeper than 5% from 39.9% (raw) to 4.4%. On 89 Beyoğlu ways with a numeric `incline` tag
 the mean absolute difference is 3.4 percentage points and the rank agreement is weak (Spearman 0.33). It separates hills from flat ground; it does
-not give you the exact grade of one street, and it can't see a single kerb or a 10 m ramp.
+not give you the exact grade of one street, and it can't see a single kerb or a 10 m ramp. In narrow valleys it may overstate slope.
+
+**Street-photo spot check.** At 50 points (unknown-sidewalk route segments and unmarked main-road crossings) one Mapillary photo each was looked at
+by an AI model, not by people on site. No unmapped stairs showed up on any of the 21 usable route points and 20 had a sidewalk or pedestrian area;
+3 were difficult (narrow cobbled kerb, a parked car, a rail underpass with no sidewalk). Of 16 usable crossing points only one showed a traffic light;
+the rest showed no painted crossing, which supports the yellow warning dots. Most photos are from 2019 or earlier. Labels: `sonuc/saha_denetim.json`.
 
 **Limits.** Not validated on the ground. Sidewalk width, parked cars, obstacles and whether lifts or ramps work are unknown. "No data" does not mean
 "no sidewalk". Address search only knows names that are in OSM; most streets have no house numbers. Profile weights are heuristics,

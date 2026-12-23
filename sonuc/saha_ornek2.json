@@ -1,0 +1,322 @@
+[
+ {
+  "id": "beyoglu-h1",
+  "kent": "beyoglu",
+  "tur": "gecit",
+  "ll": [
+   28.968737,
+   41.032665
+  ],
+  "rota_sayisi": 3
+ },
+ {
+  "id": "beyoglu-h2",
+  "kent": "beyoglu",
+  "tur": "gecit",
+  "ll": [
+   28.982569,
+   41.031231
+  ],
+  "rota_sayisi": 2
+ },
+ {
+  "id": "beyoglu-h3",
+  "kent": "beyoglu",
+  "tur": "gecit",
+  "ll": [
+   28.991405,
+   41.045999
+  ],
+  "rota_sayisi": 1
+ },
+ {
+  "id": "beyoglu-h4",
+  "kent": "beyoglu",
+  "tur": "gecit",
+  "ll": [
+   28.979694,
+   41.02885
+  ],
+  "rota_sayisi": 1
+ },
+ {
+  "id": "beyoglu-h5",
+  "kent": "beyoglu",
+  "tur": "gecit",
+  "ll": [
+   28.981528,
+   41.042918
+  ],
+  "rota_sayisi": 1
+ },
+ {
+  "id": "beyoglu-h6",
+  "kent": "beyoglu",
+  "tur": "gecit",
+  "ll": [
+   28.972816,
+   41.031106
+  ],
+  "rota_sayisi": 1
+ },
+ {
+  "id": "beyoglu-h7",
+  "kent": "beyoglu",
+  "tur": "gecit",
+  "ll": [
+   28.989875,
+   41.043361
+  ],
+  "rota_sayisi": 1
+ },
+ {
+  "id": "fatih-h1",
+  "kent": "fatih",
+  "tur": "gecit",
+  "ll": [
+   28.958131,
+   41.007477
+  ],
+  "rota_sayisi": 21
+ },
+ {
+  "id": "fatih-h2",
+  "kent": "fatih",
+  "tur": "gecit",
+  "ll": [
+   28.978014,
+   41.011001
+  ],
+  "rota_sayisi": 21
+ },
+ {
+  "id": "fatih-h3",
+  "kent": "fatih",
+  "tur": "gecit",
+  "ll": [
+   28.972371,
+   41.008391
+  ],
+  "rota_sayisi": 21
+ },
+ {
+  "id": "fatih-h4",
+  "kent": "fatih",
+  "tur": "gecit",
+  "ll": [
+   28.975805,
+   41.014878
+  ],
+  "rota_sayisi": 15
+ },
+ {
+  "id": "fatih-h5",
+  "kent": "fatih",
+  "tur": "gecit",
+  "ll": [
+   28.964487,
+   41.019757
+  ],
+  "rota_sayisi": 14
+ },
+ {
+  "id": "fatih-h6",
+  "kent": "fatih",
+  "tur": "gecit",
+  "ll": [
+   28.961177,
+   41.013304
+  ],
+  "rota_sayisi": 11
+ },
+ {
+  "id": "fatih-h7",
+  "kent": "fatih",
+  "tur": "gecit",
+  "ll": [
+   28.954996,
+   41.007131
+  ],
+  "rota_sayisi": 11
+ },
+ {
+  "id": "fatih-h8",
+  "kent": "fatih",
+  "tur": "gecit",
+  "ll": [
+   28.974282,
+   41.005323
+  ],
+  "rota_sayisi": 4
+ },
+ {
+  "id": "kizilay-h1",
+  "kent": "kizilay",
+  "tur": "gecit",
+  "ll": [
+   32.868562,
+   39.90636
+  ],
+  "rota_sayisi": 5
+ },
+ {
+  "id": "kizilay-h2",
+  "kent": "kizilay",
+  "tur": "gecit",
+  "ll": [
+   32.862275,
+   39.911062
+  ],
+  "rota_sayisi": 5
+ },
+ {
+  "id": "kizilay-h3",
+  "kent": "kizilay",
+  "tur": "gecit",
+  "ll": [
+   32.861191,
+   39.906926
+  ],
+  "rota_sayisi": 3
+ },
+ {
+  "id": "kizilay-h4",
+  "kent": "kizilay",
+  "tur": "gecit",
+  "ll": [
+   32.854125,
+   39.92878
+  ],
+  "rota_sayisi": 3
+ },
+ {
+  "id": "kizilay-h5",
+  "kent": "kizilay",
+  "tur": "gecit",
+  "ll": [
+   32.867734,
+   39.926686
+  ],
+  "rota_sayisi": 3
+ },
+ {
+  "id": "kizilay-h6",
+  "kent": "kizilay",
+  "tur": "gecit",
+  "ll": [
+   32.858112,
+   39.908958
+  ],
+  "rota_sayisi": 2
+ },
+ {
+  "id": "kizilay-h7",
+  "kent": "kizilay",
+  "tur": "gecit",
+  "ll": [
+   32.860706,
+   39.918924
+  ],
+  "rota_sayisi": 2
+ },
+ {
+  "id": "kizilay-h8",
+  "kent": "kizilay",
+  "tur": "gecit",
+  "ll": [
+   32.874004,
+   39.936353
+  ],
+  "rota_sayisi": 2
+ },
+ {
+  "id": "kayseri-h1",
+  "kent": "kayseri",
+  "tur": "gecit",
+  "ll": [
+   35.497796,
+   38.714943
+  ],
+  "rota_sayisi": 1
+ },
+ {
+  "id": "bursa-h1",
+  "kent": "bursa",
+  "tur": "gecit",
+  "ll": [
+   29.072142,
+   40.190705
+  ],
+  "rota_sayisi": 11
+ },
+ {
+  "id": "bursa-h2",
+  "kent": "bursa",
+  "tur": "gecit",
+  "ll": [
+   29.083632,
+   40.197511
+  ],
+  "rota_sayisi": 8
+ },
+ {
+  "id": "bursa-h3",
+  "kent": "bursa",
+  "tur": "gecit",
+  "ll": [
+   29.085045,
+   40.184143
+  ],
+  "rota_sayisi": 7
+ },
+ {
+  "id": "bursa-h4",
+  "kent": "bursa",
+  "tur": "gecit",
+  "ll": [
+   29.057549,
+   40.1901
+  ],
+  "rota_sayisi": 6
+ },
+ {
+  "id": "bursa-h5",
+  "kent": "bursa",
+  "tur": "gecit",
+  "ll": [
+   29.086441,
+   40.1945
+  ],
+  "rota_sayisi": 6
+ },
+ {
+  "id": "bursa-h6",
+  "kent": "bursa",
+  "tur": "gecit",
+  "ll": [
+   29.065972,
+   40.191637
+  ],
+  "rota_sayisi": 6
+ },
+ {
+  "id": "bursa-h7",
+  "kent": "bursa",
+  "tur": "gecit",
+  "ll": [
+   29.073724,
+   40.18761
+  ],
+  "rota_sayisi": 6
+ },
+ {
+  "id": "bursa-h8",
+  "kent": "bursa",
+  "tur": "gecit",
+  "ll": [
+   29.061529,
+   40.182671
+  ],
+  "rota_sayisi": 3
+ }
+]

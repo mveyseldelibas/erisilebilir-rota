@@ -40,7 +40,7 @@ def yol_kimlikleri(il, kutu):
 
 def main():
     secim = sys.argv[1:] or list(PILOT)
-    bekle_ram()
+    bekle_ram(float(os.environ.get("ER_RAM_GB", 2.0)))
     hedef = {}
     for p in secim:
         hedef[p] = yol_kimlikleri(PILOT[p]["il"], PILOT[p]["kutu"])

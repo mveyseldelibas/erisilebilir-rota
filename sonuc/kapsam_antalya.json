@@ -1,0 +1,33 @@
+{
+ "kenar": 7060,
+ "yurunur_km": 419.6,
+ "arac_yolu_km": 361.3,
+ "arac_yolu_kaldirim_bilgisi_var_pay": 0.0184,
+ "arac_yolu_kaldirim_var_pay": 0.0127,
+ "arac_yolu_kaldirim_yok_pay": 0.0057,
+ "ana_yol_kaldirim_bilgisi_var_pay": 0.0,
+ "ayri_kaldirim_cizgisi_km": 22.4,
+ "yaya_gecidi_sayi": 240,
+ "yaya_yolu_km": 32.63,
+ "merdiven_kenar": 82,
+ "merdiven_m": 1572.0,
+ "merdiven_rampali_tekerlekli": 0,
+ "merdiven_tirabzanli": 14,
+ "yurunur_yuzey_bilgisi_var_pay": 0.4447,
+ "yurunur_puruzlu_km": 1.92,
+ "yurunur_toprak_km": 0.2,
+ "osm_sayisal_egim_kenar": 0,
+ "osm_egim_belirsiz_kenar": 45,
+ "kaldirim_tasi_yuksek_kenar": 4,
+ "kaldirim_tasi_alcak_kenar": 7,
+ "gecilmez_engel_kenar": 14,
+ "dem": {
+  "yontem": "GLO-30, gri açma 5x5 px + gauss 1.0 px, 30 m pencerede en dik",
+  "egim_5_ustu_pay_ham": 0.7706,
+  "egim_5_ustu_pay_yumusak": 0.2557,
+  "egim_5_ustu_pay_suzulmus": 0.0811,
+  "egim_8_ustu_pay_suzulmus": 0.04,
+  "merdivende_egim_ortanca_suzulmus": 0.025,
+  "araç_yolunda_egim_ortanca_suzulmus": 0.013
+ }
+}

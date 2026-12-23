@@ -74,7 +74,18 @@
   @media (max-width: 640px) {
     #panel { left: 0; right: 0; top: auto; bottom: 0; width: auto; max-height: 60%; border-radius: 12px 12px 0 0; padding: 10px 16px; }
     #panel.kapali { max-height: 56px; overflow: hidden; }
-    #ac { display: inline-block; float: right; }
+    #ac { display: inline-block; float: right; min-width: 44px; }
+    #panel { font-size: 15px; }
+    select, button { min-height: 44px; font-size: 15px; }
+    .arasatir input { min-height: 44px; font-size: 16px; }   /* 16 px altı iPhone'da odaklanınca sayfayı büyütür */
+    .profil button { font-size: 14px; min-height: 60px; }
+    .arasatir button { font-size: 14px; padding: 6px 10px; }
+    label.k { min-height: 40px; display: flex; align-items: center; gap: 8px; }
+    label.k input { width: 22px; height: 22px; }
+    .alt, #ipucu, .uyari, table.ozet, ul.oneri li, .secenek button { font-size: 14px; }
+    .not, .lej { font-size: 13px; }
+    ul.oneri li { padding: 11px 10px; }
+    .secenek button { min-height: 44px; }
   }
 </style>
 </head>
@@ -153,56 +164,7 @@
 "use strict";
 const $ = id => document.getElementById(id);
 const R = window.Rota;
-const PILOTLAR = [   // kutu: [lon0, lat0, lon1, lat1]
-  { id: "beyoglu", ad: "Beyoğlu–Karaköy (İstanbul)", kutu: [28.962, 41.022, 29.000, 41.046] },
-  { id: "kadikoy", ad: "Kadıköy–Moda (İstanbul)", kutu: [29.015, 40.978, 29.045, 41.000] },
-  { id: "kizilay", ad: "Kızılay–Ulus (Ankara)", kutu: [32.840, 39.905, 32.875, 39.945] },
-  { id: "konak", ad: "Konak–Alsancak (İzmir)", kutu: [27.120, 38.410, 27.150, 38.445] },
-  { id: "adapazari", ad: "Adapazarı merkez (Sakarya)", kutu: [30.370, 40.752, 30.430, 40.796] }
-];
-const ORNEK = {
-  beyoglu: [
-    { ad: "Karaköy → Galata Kulesi", a: [28.9757, 41.0222], b: [28.97413, 41.02565] },
-    { ad: "Kabataş İskelesi → Taksim Camii", a: [28.994163, 41.035511], b: [28.984025, 41.036998] },
-    { ad: "Tophane Saat Kulesi → Cihangir Camii", a: [28.982883, 41.026709], b: [28.987129, 41.030136] },
-    { ad: "Şişhane → Pera Müzesi", a: [28.970466, 41.028712], b: [28.975204, 41.031803] },
-    { ad: "Galatasaray Lisesi → Acıbadem Taksim Hastanesi", a: [28.978752, 41.031792], b: [28.982239, 41.041506] },
-    { ad: "Azapkapı Camii → Tünel", a: [28.967809, 41.025051], b: [28.97481, 41.02902] },
-    { ad: "Dolmabahçe Saat Kulesi → Taksim Camii", a: [28.996363, 41.037658], b: [28.984025, 41.036998] }
-  ],
-  kadikoy: [
-    { ad: "Kadıköy İskelesi → Boğa Heykeli", a: [29.022868, 40.992908], b: [29.029207, 40.990491] },
-    { ad: "Haydarpaşa Garı → Yeldeğirmeni Sanat Merkezi", a: [29.019135, 40.996149], b: [29.027862, 40.996455] },
-    { ad: "Rıhtım Meydanı → Moda İngiliz Kilisesi", a: [29.021595, 40.991247], b: [29.02524, 40.982085] },
-    { ad: "Söğütlüçeşme İstasyonu → Süreyya Operası", a: [29.037909, 40.990646], b: [29.029027, 40.987996] },
-    { ad: "Altıyol → Florence Nightingale Hastanesi", a: [29.028844, 40.989384], b: [29.041713, 40.981625] },
-    { ad: "Kadıköy Belediyesi → Moda Sağlık Ocağı", a: [29.037069, 40.993249], b: [29.025559, 40.983057] }
-  ],
-  kizilay: [
-    { ad: "Güvenpark → Kocatepe Camii", a: [32.853662, 39.919876], b: [32.860684, 39.916752] },
-    { ad: "Sıhhiye İstasyonu → Hacettepe Çocuk Hastanesi", a: [32.855078, 39.928164], b: [32.860701, 39.930299] },
-    { ad: "Opera Meydanı → Ulus Çarşısı", a: [32.854272, 39.937339], b: [32.854928, 39.940968] },
-    { ad: "Kızılay AVM → Meclis durağı", a: [32.853287, 39.921548], b: [32.854187, 39.913106] },
-    { ad: "Gençlik Parkı Girişi → Tarihi Ulus Hali", a: [32.850389, 39.939175], b: [32.858157, 39.940474] },
-    { ad: "Kurtuluş Metro → Kurtuluş Savaşı Müzesi", a: [32.869512, 39.928786], b: [32.853688, 39.941895] }
-  ],
-  konak: [
-    { ad: "Konak İskelesi → Hisar Camii", a: [27.125134, 38.418781], b: [27.133587, 38.421492] },
-    { ad: "Saat Kulesi → Kadifekale", a: [27.128718, 38.418885], b: [27.144956, 38.413784] },
-    { ad: "Basmane Garı → Kültürpark", a: [27.143655, 38.422373], b: [27.145373, 38.428676] },
-    { ad: "Alsancak Garı → Alsancak İskelesi", a: [27.147626, 38.438355], b: [27.140852, 38.438998] },
-    { ad: "Pasaport İskelesi → Medical Park Hastanesi", a: [27.132339, 38.428761], b: [27.149753, 38.42498] },
-    { ad: "Çankaya Metro → Kemeraltı Camii", a: [27.135996, 38.422488], b: [27.131749, 38.418584] }
-  ],
-  adapazari: [
-    { ad: "Adapazarı Garı → Orhan Camii", a: [30.400314, 40.774831], b: [30.400427, 40.77903] },
-    { ad: "Tarihi Çark → Büyükşehir Belediyesi", a: [30.387337, 40.772609], b: [30.402716, 40.777815] },
-    { ad: "Yenigün → Gar Meydanı", a: [30.412216, 40.774074], b: [30.401088, 40.775206] },
-    { ad: "Erenler Belediyesi → Gar Meydanı", a: [30.40445, 40.758557], b: [30.401088, 40.775206] },
-    { ad: "Eğitim ve Araştırma Hastanesi → Orhan Camii", a: [30.390072, 40.756588], b: [30.400427, 40.77903] },
-    { ad: "Atatürk Bulvarı → Cumhuriyet Cd.", a: [30.40249, 40.77481], b: [30.40111, 40.76396] }
-  ]
-};
+let PILOTLAR = [], ORNEK = {};   // veri/bolgeler.json: {id, ad, il, grup, kutu: [lon0, lat0, lon1, lat1], merkez, zoom, ornek}
 const EGIM_SINIR = [0.03, 0.05, 0.08, 0.12], EGIM_RENK = ["#cfe6cf", "#f0e08c", "#f0a24a", "#d9531e", "#8e1b10"];
 const EGIM_AD = ["<%3", "%3–5", "%5–8", "%8–12", ">%12"];
 $("egimLej").innerHTML = EGIM_RENK.map((c, i) => `<span><i style="background:${c}"></i>${EGIM_AD[i]}</span>`).join("");
@@ -214,7 +176,14 @@ let AG = null, profil = "tekerlekli", noktaA = null, noktaB = null, imA = null, 
 let DIZIN = [], secMod = null, SEC = [], secIdx = 0, secElle = false;
 window.hazir = false;
 
-PILOTLAR.forEach(p => $("pilot").insertAdjacentHTML("beforeend", `<option value="${p.id}">${p.ad}</option>`));
+async function bolgeYukle() {
+  PILOTLAR = await (await fetch("veri/bolgeler.json")).json();
+  PILOTLAR.forEach(p => ORNEK[p.id] = p.ornek || []);
+  const grup = (g, bas) => `<optgroup label="${bas}">` + PILOTLAR.filter(p => p.grup === g).sort((x, y) => x.ad.localeCompare(y.ad, "tr"))
+    .map(p => `<option value="${p.id}">${p.ad}</option>`).join("") + "</optgroup>";
+  $("pilot").innerHTML = grup("buyuk", "Büyükşehir semtleri") + grup("il", `İl merkezleri (${PILOTLAR.filter(p => p.grup === "il").length})`);
+}
+const bolgeHazir = bolgeYukle();
 $("ac").onclick = () => $("panel").classList.toggle("kapali");
 
 function webglVar() { try { const c = document.createElement("canvas"); return !!(c.getContext("webgl2") || c.getContext("webgl")); } catch (e) { return false; } }
@@ -243,6 +212,14 @@ function agGeo(a) {
 
 const BOS = { type: "FeatureCollection", features: [] };
 harita.on("load", () => {
+  harita.addSource("bolgeler", { type: "geojson", data: BOS });
+  harita.addLayer({ id: "bolge-cizgi", type: "line", source: "bolgeler", paint: { "line-color": "#7b1fa2", "line-width": 1.2, "line-opacity": 0.55, "line-dasharray": [3, 2] } });
+  harita.addLayer({ id: "bolge-ad", type: "symbol", source: "bolgeler", maxzoom: 12.5,
+    layout: { "text-field": ["get", "ad"], "text-size": 12, "text-font": ["Noto Sans Regular"], "text-allow-overlap": false, "text-anchor": "top", "text-offset": [0, 0.6] },
+    paint: { "text-color": "#5a1780", "text-halo-color": "#fff", "text-halo-width": 1.4 } });
+  harita.addSource("bolge-merkez", { type: "geojson", data: BOS });
+  harita.addLayer({ id: "bolge-nokta", type: "circle", source: "bolge-merkez", maxzoom: 11,
+    paint: { "circle-radius": 5, "circle-color": "#7b1fa2", "circle-stroke-color": "#fff", "circle-stroke-width": 1.5, "circle-opacity": 0.85 } });
   harita.addSource("ag", { type: "geojson", data: BOS });
   harita.addSource("rota", { type: "geojson", data: BOS });
   harita.addSource("std", { type: "geojson", data: BOS });
@@ -261,23 +238,37 @@ harita.on("load", () => {
     paint: { "line-color": "#9c5bb5", "line-width": 4, "line-opacity": 0.45 } });
   harita.addLayer({ id: "rota-bag", type: "line", source: "rota", filter: ["==", ["get", "k"], "bag"], layout: { "line-cap": "round" },
     paint: { "line-color": "#5d6773", "line-width": 2.5, "line-dasharray": [0.6, 1.6] } });
-  harita.addLayer({ id: "rota-kenar", type: "line", source: "rota", filter: ["!=", ["get", "k"], "bag"], layout: { "line-cap": "round", "line-join": "round" },
+  harita.addLayer({ id: "rota-kenar", type: "line", source: "rota", filter: ["all", ["!=", ["get", "k"], "bag"], ["!=", ["get", "k"], "gecit"]], layout: { "line-cap": "round", "line-join": "round" },
     paint: { "line-color": "#ffffff", "line-width": 10 } });
   harita.addLayer({ id: "rota", type: "line", source: "rota", filter: ["in", ["get", "k"], ["literal", ["mer", "bilinen"]]], layout: { "line-cap": "round", "line-join": "round" },
     paint: { "line-color": ["match", ["get", "k"], "mer", css("--mer"), "#7b1fa2"], "line-width": 6 } });
   harita.addLayer({ id: "rota-vy", type: "line", source: "rota", filter: ["==", ["get", "k"], "vy"], layout: { "line-join": "round" },
     paint: { "line-color": "#7b1fa2", "line-width": 6, "line-dasharray": [1, 0.9] } });
+  harita.addLayer({ id: "rota-gecit", type: "circle", source: "rota", filter: ["==", ["get", "k"], "gecit"],
+    paint: { "circle-radius": ["interpolate", ["linear"], ["zoom"], 13, 4, 17, 8], "circle-color": "#f2b705", "circle-stroke-color": "#3b2a00", "circle-stroke-width": 1.5 } });
   harita.on("click", tik);
   for (const l of ["kapsam", "kapsam-vy", "egim"]) {
     harita.on("mouseenter", l, () => { if (noktaA && noktaB) harita.getCanvas().style.cursor = "help"; });
     harita.on("mouseleave", l, () => harita.getCanvas().style.cursor = "");
   }
-  pilotYukle(new URLSearchParams(location.search).get("bolge") || "beyoglu");
+  bolgeHazir.then(() => {
+    harita.getSource("bolgeler").setData({ type: "FeatureCollection", features: PILOTLAR.map(p => { const k = p.kutu;
+      return { type: "Feature", properties: { id: p.id, ad: p.ad.replace(/ merkez$/, "") }, geometry: { type: "Polygon", coordinates: [[[k[0], k[1]], [k[2], k[1]], [k[2], k[3]], [k[0], k[3]], [k[0], k[1]]]] } }; }) });
+    harita.getSource("bolge-merkez").setData({ type: "FeatureCollection", features: PILOTLAR.map(p => ({ type: "Feature", properties: { id: p.id },
+      geometry: { type: "Point", coordinates: [(p.kutu[0] + p.kutu[2]) / 2, (p.kutu[1] + p.kutu[3]) / 2] } })) });
+    harita.on("click", "bolge-nokta", e => { const id = e.features[0].properties.id; if (!AG || AG.pilot !== id) pilotYukle(id); });
+    harita.on("mouseenter", "bolge-nokta", () => harita.getCanvas().style.cursor = "pointer");
+    harita.on("mouseleave", "bolge-nokta", () => harita.getCanvas().style.cursor = "");
+    const q = new URLSearchParams(location.search).get("bolge");
+    pilotYukle(PILOTLAR.some(p => p.id === q) ? q : "beyoglu");
+  });
 });
 
 async function pilotYukle(id) {
   $("pilot").value = id;
   const p = PILOTLAR.find(x => x.id === id); $("pilotAd").textContent = p.ad;
+  window.hazir = false;
+  if (history.replaceState) { const u = new URL(location.href); u.searchParams.set("bolge", id); history.replaceState(null, "", u); }
   const a = R.hazirla(await (await fetch(`veri/${id}.json`)).json());
   AG = a; C = {};
   try { DIZIN = (await (await fetch(`veri/${id}_ara.json`)).json()).map(([ad, tur, lon, lat]) => ({ ad, tur, ll: [lon, lat], j: jeton(ad + " " + tur) })); }
@@ -286,6 +277,7 @@ async function pilotYukle(id) {
   harita.getSource("ag").setData(agGeo(a));
   harita.jumpTo({ center: a.merkez, zoom: a.zoom });
   temizle();
+  $("ornekler").hidden = !ORNEK[id].length;
   $("ornekler").innerHTML = `<option value="">Örnek rota seçin (${ORNEK[id].length})…</option>` + ORNEK[id].map((o, j) => `<option value="${j}">${o.ad}</option>`).join("");
   $("ornekler").onchange = e => { if (e.target.value === "") return; const o = ORNEK[id][+e.target.value], [x, y] = o.ad.split(" → "); noktaKoy("A", o.a, x); noktaKoy("B", o.b, y); hesapla(true); };
   kapsamYaz(a);
@@ -326,9 +318,16 @@ function yerAdi(ll) {             // en yakın düğümden başlayıp iki adım 
   return "Haritada seçilen nokta";
 }
 
-function tik(ev) {
+async function tik(ev) {
   if (!AG) return;
+  if (ev.point && harita.getLayer("bolge-nokta") && harita.getZoom() < 11 && harita.queryRenderedFeatures([[ev.point.x - 6, ev.point.y - 6], [ev.point.x + 6, ev.point.y + 6]], { layers: ["bolge-nokta"] }).length) return;   // bölge noktası kendi işleyicisinde
   const ll = [ev.lngLat.lng, ev.lngLat.lat];
+  const cur = PILOTLAR.find(x => x.id === AG.pilot);
+  if (cur && !icinde(cur.kutu, ll)) {
+    const p = PILOTLAR.find(x => icinde(x.kutu, ll));
+    if (p) { bilgi(`${kacis(p.ad)} yükleniyor…`); await pilotYukle(p.id); bilgi(""); if (!secMod) return; }
+    else if (harita.getZoom() < 12) { bilgi("Rota yalnız mor kesikli çerçeveli bölgelerde var; bir çerçeveye tıklayın ya da listeden bölge seçin."); return; }
+  }
   if (secMod) { const m = secMod; secModAyarla(null); noktaKoy(m, ll); if (noktaA && noktaB) hesapla(); else $("ipucu").innerHTML = m === "A" ? "Şimdi <b>varışı</b> yazın ya da haritaya tıklayın." : "Şimdi <b>başlangıcı</b> yazın, 📍 ile konumunuzu kullanın ya da haritaya tıklayın."; return; }
   if (!noktaA) { noktaKoy("A", ll); $("ipucu").innerHTML = "Şimdi <b>varış</b> noktasına tıklayın ya da adresini yazın."; return; }
   if (!noktaB) { noktaKoy("B", ll); hesapla(); return; }
@@ -380,7 +379,9 @@ function oneriBagla(h) {
   const inp = $("q" + h), ul = $("l" + h); let L = [], k = -1;
   const ciz = () => { ul.innerHTML = L.length ? L.map((d, j) => `<li role="option" data-j="${j}" aria-selected="${j === k}">${kacis(d.ad)}<small>${kacis(d.tur)}</small></li>`).join("")
       : (inp.value.trim().length >= 2 ? `<li class="bos">Bu bölgede bulunamadı. Başka yazım deneyin ya da haritadan seçin.</li>` : "");
-    ul.querySelectorAll("li[data-j]").forEach(li => li.onmousedown = e => { e.preventDefault(); sec(+li.dataset.j); }); };
+    // pointerdown: dokunma ve fare (kutu odağını kaybetmeden); click: ekran okuyucu ve klavye. Aynı seçim iki kez işlenmez.
+    ul.querySelectorAll("li[data-j]").forEach(li => { let son = 0; const al = e => { e.preventDefault(); if (Date.now() - son < 600) return; son = Date.now(); sec(+li.dataset.j); };
+      li.onpointerdown = al; li.onclick = al; }); };
   const sec = j => { const d = L[j]; if (!d) return; noktaKoy(h, d.ll, d.ad); L = []; ul.innerHTML = "";
     if (d.tur === "sokak") bilgi("Sokağın ortası alındı; kapı numarası OSM'de yok. İsterseniz işareti sürükleyin.");
     if (noktaA && noktaB) hesapla(true); else { harita.flyTo({ center: d.ll, zoom: Math.max(harita.getZoom(), 16) }); (h === "A" ? $("qB") : $("qA")).focus(); } };
@@ -404,7 +405,7 @@ async function konumKullan(ll, acc) {
   const p = PILOTLAR.find(x => icinde(x.kutu, ll));
   if (!p) {
     const en = PILOTLAR.map(x => [x, km(ll, [(x.kutu[0] + x.kutu[2]) / 2, (x.kutu[1] + x.kutu[3]) / 2])]).sort((a, b) => a[1] - b[1])[0];
-    bilgi(`Konumunuz şimdilik çalışılan bölgelerin dışında (en yakını ${kacis(en[0].ad)}, yaklaşık ${Math.round(en[1])} km). Rota yalnız şu bölgelerde var: ${PILOTLAR.map(x => kacis(x.ad)).join(", ")}.`, true);
+    bilgi(`Konumunuz şimdilik çalışılan bölgelerin dışında (en yakını ${kacis(en[0].ad)}, yaklaşık ${Math.round(en[1])} km). Rota şu an 81 ilin merkezinde (yaklaşık 4 × 4 km) ve İstanbul'da üç semtte var; listeden bölge seçebilirsiniz.`, true);
     return;
   }
   if (!AG || AG.pilot !== p.id) await pilotYukle(p.id);
@@ -455,6 +456,7 @@ function rotaGeo(a, r) {
     F.push({ type: "Feature", properties: { k: "bag" }, geometry: { type: "LineString", coordinates: [noktaA, P[0].c[0]] } });
     F.push({ type: "Feature", properties: { k: "bag" }, geometry: { type: "LineString", coordinates: [P[P.length - 1].c.at(-1), noktaB] } });
   }
+  for (const g of R.gecisler(a, r)) if (!g.gecitli) F.push({ type: "Feature", properties: { k: "gecit" }, geometry: { type: "Point", coordinates: g.ll } });
   return { type: "FeatureCollection", features: F };
 }
 
@@ -475,6 +477,7 @@ function hesapla(sigdir) {
   hesapla.s = s; hesapla.t = t;
   hesapla.s0 = R.enYakin(a, ...noktaA); hesapla.t0 = R.enYakin(a, ...noktaB);
   SEC = R.secenekler(a, C[profil], s.dugum, t.dugum, 1.4);
+  hesapla.tut = null;
   if (!secElle || secIdx >= SEC.length) {
     secIdx = 0;
     const z = ZOR[profil];
@@ -482,6 +485,10 @@ function hesapla(sigdir) {
       const uy = SEC.map((x, j) => [x, j]).filter(([x]) => x.L <= SEC[0].L * 3.5);
       const alti = uy.filter(([x]) => x.dik <= z).sort((p, q) => p[0].L - q[0].L);
       secIdx = alti.length ? alti[0][1] : uy.sort((p, q) => p[0].dik - q[0].dik)[0][1];   // eşiğin altındaki en kısası, yoksa en düzü
+      // Kısa rota eşiği yalnız uydu tahmininin hata payı (~3 puan) kadar aşıyorsa ve düz seçenek kaldırımı bilinmeyen yollara
+      // çok daha fazla giriyorsa kısa rota tutulur: tahmini bir eğimden kaçarken bilinmeyen bir yola sokmamak için.
+      const vy = x => R.ozet(a, x.r, profil).veri_yok_m / x.L, k0 = SEC[0], c0 = SEC[secIdx];
+      if (secIdx && k0.dik <= z + 0.03 && vy(c0) - vy(k0) > 0.25) { hesapla.tut = { c: c0, vyK: vy(k0), vyC: vy(c0) }; secIdx = 0; }
     }
   }
   ciz(sigdir);
@@ -492,7 +499,10 @@ function secCiz() {
   $("secenek").querySelectorAll("button").forEach(b => b.onclick = () => { secIdx = +b.dataset.j; secElle = true; ciz(false); });
   const k = SEC[0], c = SEC[secIdx];
   const fark = c.L - k.L, farkY = Math.abs(fark) < 5 ? "aynı uzunlukta" : fark > 0 ? `${fmtM(fark)} daha uzun` : `${fmtM(-fark)} daha kısa`;
-  $("secNot").innerHTML = secIdx === 0
+  const tut = hesapla.tut;
+  $("secNot").innerHTML = secIdx === 0 && tut && !secElle
+    ? `Daha düz görünen bir yol var (en dik ${yuz(tut.c.dik)}, ${fmtM(tut.c.L - k.L)} daha uzun) ama o yolda kaldırımı bilinmeyen kısım ${yuz(tut.vyC)}, bu rotada ${yuz(tut.vyK)}. Bu rotanın en dik kesimi (${yuz(k.dik)}) uydu tahmininin hata payı içinde olduğu için bu seçildi. İsterseniz yukarıdan değiştirin.`
+    : secIdx === 0
     ? `Seçili rotada en dik kesim ${yuz(k.dik)}. Daha düz seçenek daha uzun; isterseniz yukarıdan seçin.`
     : (secElle ? "" : `İlk bulunan rotada ${yuz(k.dik)} eğimli kesim var; bu yüzden en dik kesimi ${yuz(c.dik)} olan, ${farkY} yol seçildi. `) +
       `Eğim uydu modelinden tahmindir, yerinde birkaç puan farklı olabilir.`;
@@ -542,6 +552,8 @@ function ciz(sigdir) {
     ["Yüksek kaldırım taşı (etiketli)", o.yuksek_kerb]
   ].map(([k, v]) => `<tr><td>${k}</td><td>${v}</td></tr>`).join("");
   if (o.veri_yok_m / L > 0.3) U.push(["", `Kesikli kısımlarda (rota uzunluğunun ${yuz(o.veri_yok_m / L)}) kaldırımın olup olmadığı bilinmiyor. Buralarda rota yalnız yol ağına ve eğime göre seçildi.`]);
+  const gs = R.gecisler(a, r), gsz = gs.filter(g => !g.gecitli).length;
+  if (gsz) U.push(["", `Rota <b>${gsz} yerde</b> ana caddeyi, OSM'de yaya geçidi işaretlenmemiş bir kavşakta karşıya geçiyor (haritada sarı nokta). Orada ışık, çizgi ya da ${profil === "yasli" ? "alçak kaldırım" : "rampa"} olup olmadığı bilinmiyor; geçmeden önce bakın.`]);
   if (o.merdiven > 0 && profil !== "yasli") U.push(["kirmizi", `Rotada ${o.merdiven} merdiven parçası var: ağda bundan kaçınan bir yol bulunamadı ya da çok uzun.`]);
   const enDuz = SEC.reduce((m, y) => Math.min(m, y.dik), 1);
   if (enDuz > ZOR[profil]) U.push(["kirmizi", `Bu iki nokta arasında ağdaki <b>en düz yolda bile</b> ${yuz(enDuz)} eğimli bir kesim var (yükseklik farkı ${Math.abs(Math.round(z1 - z0))} m). ${profil === "tekerlekli" ? "Tekerlekli sandalyeyle yardım ya da başka ulaşım (taksi, toplu taşıma) gerekebilir." : "Yavaş gidin; mola vermek gerekebilir."}`]);
@@ -553,6 +565,7 @@ function ciz(sigdir) {
     SEC.forEach(y => R.geometri(a, y.r).forEach(p => p.c.forEach(c => bb.extend(c))));
     const mobil = innerWidth <= 640;
     harita.fitBounds(bb, { padding: mobil ? { top: 40, bottom: innerHeight * 0.6 + 20, left: 30, right: 30 } : { top: 60, bottom: 60, left: 400, right: 60 }, duration: 600, maxZoom: 17 });
+    if (mobil) { const p = $("panel"), y = $("sonuc").offsetTop - 8; p.scrollTo({ top: y, behavior: "smooth" }); }   // telefonda özet hemen görünsün
   }
 }
 window.rotaKur = (a, b, sigdir = true) => { noktaKoy("A", a); noktaKoy("B", b); hesapla(sigdir); };

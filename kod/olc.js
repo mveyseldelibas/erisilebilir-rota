@@ -1,6 +1,6 @@
 // Rota ölçümü: sayfanın kullandığı web/rota.js ile aynı maliyetler.
 // Her pilotta kuş uçuşu 400-1500 m arası rastgele (tohumlu) başlangıç-hedef çiftleri; her profil için rota ve özet.
-// Kullanım: node olc.js [cift=600]  -> sonuc/olcum.json
+// Kullanım: node olc.js [cift=600] [bölge ...]  -> sonuc/olcum.json (verilen bölgeler eski sonuca eklenir)
 const fs = require("fs"), path = require("path");
 const KOK = path.resolve(__dirname, "..");
 require(path.join(KOK, "web", "rota.js"));
@@ -13,9 +13,11 @@ const ort = x => x.length ? x.reduce((a, b) => a + b, 0) / x.length : null;
 const yuzde = (x, q) => { if (!x.length) return null; const s = [...x].sort((a, b) => a - b); return s[Math.min(s.length - 1, Math.floor(q * s.length))]; };
 const r3 = x => x == null ? null : Math.round(x * 1000) / 1000;
 
-const sonuc = {};
+const OLCUM = path.join(KOK, "sonuc", "olcum.json");
+const SECIM = process.argv.slice(3);
+const sonuc = SECIM.length && fs.existsSync(OLCUM) ? JSON.parse(fs.readFileSync(OLCUM, "utf8")) : {};
 const ZOR = { tekerlekli: 0.12, yasli: 0.15, bebek: 0.15 };   // sayfadaki ile aynı: bunu aşan kısa rota yerine daha düz seçenek önerilir
-const PILOTLAR = fs.readdirSync(path.join(KOK, "web", "veri")).filter(f => /^[a-z]+\.json$/.test(f)).map(f => f.slice(0, -5)).sort();
+const PILOTLAR = fs.readdirSync(path.join(KOK, "web", "veri")).filter(f => /^[a-z]+\.json$/.test(f)).map(f => f.slice(0, -5)).filter(p => p !== "bolgeler" && (!SECIM.length || SECIM.includes(p))).sort();
 for (const p of PILOTLAR) {
   const a = R.hazirla(JSON.parse(fs.readFileSync(path.join(KOK, "web", "veri", p + ".json"), "utf8")));
   const k = a.kutu, rnd = rng(54 + p.length);
@@ -86,6 +88,6 @@ for (const p of PILOTLAR) {
     o.profiller[pr] = q;
   }
   sonuc[p] = o;
-  console.log(p, JSON.stringify(o, null, 1));
+  console.log(p, JSON.stringify(o.profiller.tekerlekli));
 }
-fs.writeFileSync(path.join(KOK, "sonuc", "olcum.json"), JSON.stringify(sonuc, null, 1));
+fs.writeFileSync(OLCUM, JSON.stringify(sonuc, null, 1));

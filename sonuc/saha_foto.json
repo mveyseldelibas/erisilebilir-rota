@@ -1,0 +1,1376 @@
+[
+ {
+  "id": "beyoglu-r1",
+  "kent": "beyoglu",
+  "tur": "rota",
+  "ll": [
+   28.97764,
+   41.039951
+  ],
+  "yon": 68,
+  "rota_sayisi": 55,
+  "yol": "",
+  "yt": 3,
+  "kd": 0,
+  "egim": 0.03,
+  "ana": false,
+  "uzunluk": 33,
+  "foto": null,
+  "neden": "25 m içinde görüntü yok"
+ },
+ {
+  "id": "beyoglu-r2",
+  "kent": "beyoglu",
+  "tur": "rota",
+  "ll": [
+   28.975908,
+   41.039494
+  ],
+  "yon": 68,
+  "rota_sayisi": 52,
+  "yol": "",
+  "yt": 3,
+  "kd": 0,
+  "egim": 0.008,
+  "ana": false,
+  "uzunluk": 39,
+  "foto": {
+   "goruntu_id": "370789947695627",
+   "yil": 2020,
+   "mesafe_m": 16.9,
+   "panorama": false,
+   "aday_sayisi": 112,
+   "dosya": "beyoglu-r2.jpg"
+  }
+ },
+ {
+  "id": "beyoglu-r3",
+  "kent": "beyoglu",
+  "tur": "rota",
+  "ll": [
+   28.97374,
+   41.038569
+  ],
+  "yon": 81,
+  "rota_sayisi": 48,
+  "yol": "",
+  "yt": 3,
+  "kd": 0,
+  "egim": 0.036,
+  "ana": false,
+  "uzunluk": 94,
+  "foto": {
+   "goruntu_id": "141536654657279",
+   "yil": 2019,
+   "mesafe_m": 8.7,
+   "panorama": false,
+   "aday_sayisi": 149,
+   "dosya": "beyoglu-r3.jpg"
+  }
+ },
+ {
+  "id": "beyoglu-r4",
+  "kent": "beyoglu",
+  "tur": "rota",
+  "ll": [
+   28.977462,
+   41.037294
+  ],
+  "yon": 62,
+  "rota_sayisi": 44,
+  "yol": "Geniş Yokuşu",
+  "yt": 0,
+  "kd": 4,
+  "egim": 0.08,
+  "ana": false,
+  "uzunluk": 56,
+  "foto": null,
+  "neden": "25 m içinde görüntü yok"
+ },
+ {
+  "id": "beyoglu-r5",
+  "kent": "beyoglu",
+  "tur": "rota",
+  "ll": [
+   28.98534,
+   41.037647
+  ],
+  "yon": 188,
+  "rota_sayisi": 38,
+  "yol": "",
+  "yt": 3,
+  "kd": 0,
+  "egim": 0.019,
+  "ana": false,
+  "uzunluk": 61,
+  "foto": {
+   "goruntu_id": "591984371762872",
+   "yil": 2019,
+   "mesafe_m": 7.7,
+   "panorama": false,
+   "aday_sayisi": 17,
+   "dosya": "beyoglu-r5.jpg"
+  }
+ },
+ {
+  "id": "beyoglu-r6",
+  "kent": "beyoglu",
+  "tur": "rota",
+  "ll": [
+   28.983608,
+   41.038539
+  ],
+  "yon": 243,
+  "rota_sayisi": 37,
+  "yol": "Aydede Caddesi",
+  "yt": 3,
+  "kd": 0,
+  "egim": 0.069,
+  "ana": false,
+  "uzunluk": 21,
+  "foto": {
+   "goruntu_id": "2222486408350960",
+   "yil": 2020,
+   "mesafe_m": 23.8,
+   "panorama": false,
+   "aday_sayisi": 7,
+   "dosya": "beyoglu-r6.jpg"
+  }
+ },
+ {
+  "id": "beyoglu-r7",
+  "kent": "beyoglu",
+  "tur": "rota",
+  "ll": [
+   28.983525,
+   41.035604
+  ],
+  "yon": 146,
+  "rota_sayisi": 31,
+  "yol": "Meşelik Sokağı",
+  "yt": 0,
+  "kd": 4,
+  "egim": 0.012,
+  "ana": false,
+  "uzunluk": 26,
+  "foto": {
+   "goruntu_id": "783682658998831",
+   "yil": 2019,
+   "mesafe_m": 1.2,
+   "panorama": false,
+   "aday_sayisi": 98,
+   "dosya": "beyoglu-r7.jpg"
+  }
+ },
+ {
+  "id": "beyoglu-r8",
+  "kent": "beyoglu",
+  "tur": "rota",
+  "ll": [
+   28.979429,
+   41.027153
+  ],
+  "yon": 256,
+  "rota_sayisi": 30,
+  "yol": "",
+  "yt": 3,
+  "kd": 0,
+  "egim": 0.033,
+  "ana": false,
+  "uzunluk": 46,
+  "foto": {
+   "goruntu_id": "314605516717671",
+   "yil": 2019,
+   "mesafe_m": 9.6,
+   "panorama": false,
+   "aday_sayisi": 7,
+   "dosya": "beyoglu-r8.jpg"
+  }
+ },
+ {
+  "id": "beyoglu-r9",
+  "kent": "beyoglu",
+  "tur": "rota",
+  "ll": [
+   28.978624,
+   41.034038
+  ],
+  "yon": 63,
+  "rota_sayisi": 30,
+  "yol": "İstiklal Caddesi",
+  "yt": 3,
+  "kd": 0,
+  "egim": 0.035,
+  "ana": false,
+  "uzunluk": 35,
+  "foto": {
+   "goruntu_id": "285855997716775",
+   "yil": 2024,
+   "mesafe_m": 5.1,
+   "panorama": false,
+   "aday_sayisi": 191,
+   "dosya": "beyoglu-r9.jpg"
+  }
+ },
+ {
+  "id": "beyoglu-r10",
+  "kent": "beyoglu",
+  "tur": "rota",
+  "ll": [
+   28.96817,
+   41.034151
+  ],
+  "yon": 195,
+  "rota_sayisi": 2,
+  "yol": "Fişekhane Deresi Caddesi",
+  "yt": 0,
+  "kd": 4,
+  "egim": 0.016,
+  "ana": true,
+  "uzunluk": 25,
+  "foto": {
+   "goruntu_id": "1174420989685342",
+   "yil": 2019,
+   "mesafe_m": 4.2,
+   "panorama": false,
+   "aday_sayisi": 65,
+   "dosya": "beyoglu-r10.jpg"
+  }
+ },
+ {
+  "id": "beyoglu-g1",
+  "kent": "beyoglu",
+  "tur": "gecit",
+  "ll": [
+   28.98717,
+   41.028868
+  ],
+  "rota_sayisi": 18,
+  "foto": {
+   "goruntu_id": "537587904069258",
+   "yil": 2018,
+   "mesafe_m": 1.6,
+   "panorama": false,
+   "aday_sayisi": 77,
+   "dosya": "beyoglu-g1.jpg"
+  }
+ },
+ {
+  "id": "beyoglu-g2",
+  "kent": "beyoglu",
+  "tur": "gecit",
+  "ll": [
+   28.97914,
+   41.030387
+  ],
+  "rota_sayisi": 12,
+  "foto": {
+   "goruntu_id": "210079650637638",
+   "yil": 2019,
+   "mesafe_m": 1.2,
+   "panorama": false,
+   "aday_sayisi": 66,
+   "dosya": "beyoglu-g2.jpg"
+  }
+ },
+ {
+  "id": "beyoglu-g3",
+  "kent": "beyoglu",
+  "tur": "gecit",
+  "ll": [
+   28.971076,
+   41.0379
+  ],
+  "rota_sayisi": 6,
+  "foto": {
+   "goruntu_id": "2563438600628550",
+   "yil": 2019,
+   "mesafe_m": 0.8,
+   "panorama": false,
+   "aday_sayisi": 64,
+   "dosya": "beyoglu-g3.jpg"
+  }
+ },
+ {
+  "id": "beyoglu-g4",
+  "kent": "beyoglu",
+  "tur": "gecit",
+  "ll": [
+   28.982051,
+   41.029533
+  ],
+  "rota_sayisi": 5,
+  "foto": {
+   "goruntu_id": "500891031155186",
+   "yil": 2019,
+   "mesafe_m": 0.5,
+   "panorama": false,
+   "aday_sayisi": 120,
+   "dosya": "beyoglu-g4.jpg"
+  }
+ },
+ {
+  "id": "kizilay-r1",
+  "kent": "kizilay",
+  "tur": "rota",
+  "ll": [
+   32.868411,
+   39.929645
+  ],
+  "yon": 244,
+  "rota_sayisi": 39,
+  "yol": "Dumlupınar Caddesi",
+  "yt": 0,
+  "kd": 4,
+  "egim": 0.051,
+  "ana": true,
+  "uzunluk": 30,
+  "foto": null,
+  "neden": "25 m içinde görüntü yok"
+ },
+ {
+  "id": "kizilay-r2",
+  "kent": "kizilay",
+  "tur": "rota",
+  "ll": [
+   32.862086,
+   39.933731
+  ],
+  "yon": 262,
+  "rota_sayisi": 34,
+  "yol": "Talatpaşa Bulvarı",
+  "yt": 0,
+  "kd": 4,
+  "egim": 0.06,
+  "ana": true,
+  "uzunluk": 192,
+  "foto": {
+   "goruntu_id": "1112666329718739",
+   "yil": 2023,
+   "mesafe_m": 13.2,
+   "panorama": false,
+   "aday_sayisi": 7,
+   "dosya": "kizilay-r2.jpg"
+  }
+ },
+ {
+  "id": "kizilay-r3",
+  "kent": "kizilay",
+  "tur": "rota",
+  "ll": [
+   32.863976,
+   39.933808
+  ],
+  "yon": 276,
+  "rota_sayisi": 34,
+  "yol": "Talatpaşa Bulvarı",
+  "yt": 0,
+  "kd": 4,
+  "egim": 0.022,
+  "ana": true,
+  "uzunluk": 35,
+  "foto": {
+   "goruntu_id": "973298077079741",
+   "yil": 2023,
+   "mesafe_m": 7.0,
+   "panorama": false,
+   "aday_sayisi": 13,
+   "dosya": "kizilay-r3.jpg"
+  }
+ },
+ {
+  "id": "kizilay-r4",
+  "kent": "kizilay",
+  "tur": "rota",
+  "ll": [
+   32.853525,
+   39.932053
+  ],
+  "yon": 151,
+  "rota_sayisi": 33,
+  "yol": "Atatürk Bulvarı",
+  "yt": 0,
+  "kd": 4,
+  "egim": 0.036,
+  "ana": true,
+  "uzunluk": 252,
+  "foto": {
+   "goruntu_id": "798948924375790",
+   "yil": 2019,
+   "mesafe_m": 6.8,
+   "panorama": false,
+   "aday_sayisi": 9,
+   "dosya": "kizilay-r4.jpg"
+  }
+ },
+ {
+  "id": "kizilay-r5",
+  "kent": "kizilay",
+  "tur": "rota",
+  "ll": [
+   32.854333,
+   39.93058
+  ],
+  "yon": 176,
+  "rota_sayisi": 32,
+  "yol": "Atatürk Bulvarı",
+  "yt": 0,
+  "kd": 4,
+  "egim": 0.036,
+  "ana": true,
+  "uzunluk": 51,
+  "foto": {
+   "goruntu_id": "197393048898312",
+   "yil": 2019,
+   "mesafe_m": 10.1,
+   "panorama": false,
+   "aday_sayisi": 4,
+   "dosya": "kizilay-r5.jpg"
+  }
+ },
+ {
+  "id": "kizilay-r6",
+  "kent": "kizilay",
+  "tur": "rota",
+  "ll": [
+   32.854193,
+   39.93701
+  ],
+  "yon": 178,
+  "rota_sayisi": 31,
+  "yol": "Atatürk Bulvarı",
+  "yt": 0,
+  "kd": 4,
+  "egim": 0.042,
+  "ana": true,
+  "uzunluk": 23,
+  "foto": {
+   "goruntu_id": "1215980835498309",
+   "yil": 2019,
+   "mesafe_m": 11.1,
+   "panorama": false,
+   "aday_sayisi": 4,
+   "dosya": "kizilay-r6.jpg"
+  }
+ },
+ {
+  "id": "kizilay-r7",
+  "kent": "kizilay",
+  "tur": "rota",
+  "ll": [
+   32.853528,
+   39.934214
+  ],
+  "yon": 200,
+  "rota_sayisi": 29,
+  "yol": "Atatürk Bulvarı",
+  "yt": 0,
+  "kd": 4,
+  "egim": 0.003,
+  "ana": true,
+  "uzunluk": 23,
+  "foto": {
+   "goruntu_id": "2817299141855475",
+   "yil": 2019,
+   "mesafe_m": 21.1,
+   "panorama": false,
+   "aday_sayisi": 1,
+   "dosya": "kizilay-r7.jpg"
+  }
+ },
+ {
+  "id": "kizilay-r8",
+  "kent": "kizilay",
+  "tur": "rota",
+  "ll": [
+   32.866725,
+   39.933428
+  ],
+  "yon": 98,
+  "rota_sayisi": 26,
+  "yol": "Talatpaşa Bulvarı",
+  "yt": 0,
+  "kd": 4,
+  "egim": 0.034,
+  "ana": true,
+  "uzunluk": 132,
+  "foto": null,
+  "neden": "25 m içinde görüntü yok"
+ },
+ {
+  "id": "kizilay-r9",
+  "kent": "kizilay",
+  "tur": "rota",
+  "ll": [
+   32.854559,
+   39.942527
+  ],
+  "yon": 3,
+  "rota_sayisi": 25,
+  "yol": "Çankırı Caddesi",
+  "yt": 0,
+  "kd": 4,
+  "egim": 0.007,
+  "ana": true,
+  "uzunluk": 24,
+  "foto": {
+   "goruntu_id": "307571670921119",
+   "yil": 2019,
+   "mesafe_m": 2.8,
+   "panorama": false,
+   "aday_sayisi": 12,
+   "dosya": "kizilay-r9.jpg"
+  }
+ },
+ {
+  "id": "kizilay-r10",
+  "kent": "kizilay",
+  "tur": "rota",
+  "ll": [
+   32.86034,
+   39.933469
+  ],
+  "yon": 251,
+  "rota_sayisi": 24,
+  "yol": "Talatpaşa Bulvarı",
+  "yt": 0,
+  "kd": 4,
+  "egim": 0.074,
+  "ana": true,
+  "uzunluk": 63,
+  "foto": {
+   "goruntu_id": "539211573911930",
+   "yil": 2018,
+   "mesafe_m": 6.0,
+   "panorama": false,
+   "aday_sayisi": 20,
+   "dosya": "kizilay-r10.jpg"
+  }
+ },
+ {
+  "id": "kizilay-g1",
+  "kent": "kizilay",
+  "tur": "gecit",
+  "ll": [
+   32.859048,
+   39.927275
+  ],
+  "rota_sayisi": 11,
+  "foto": null,
+  "neden": "25 m içinde görüntü yok"
+ },
+ {
+  "id": "kizilay-g2",
+  "kent": "kizilay",
+  "tur": "gecit",
+  "ll": [
+   32.862155,
+   39.915257
+  ],
+  "rota_sayisi": 9,
+  "foto": null,
+  "neden": "25 m içinde görüntü yok"
+ },
+ {
+  "id": "kizilay-g3",
+  "kent": "kizilay",
+  "tur": "gecit",
+  "ll": [
+   32.856978,
+   39.923808
+  ],
+  "rota_sayisi": 9,
+  "foto": {
+   "goruntu_id": "879650505955840",
+   "yil": 2019,
+   "mesafe_m": 13.3,
+   "panorama": false,
+   "aday_sayisi": 6,
+   "dosya": "kizilay-g3.jpg"
+  }
+ },
+ {
+  "id": "kizilay-g4",
+  "kent": "kizilay",
+  "tur": "gecit",
+  "ll": [
+   32.870754,
+   39.9372
+  ],
+  "rota_sayisi": 7,
+  "foto": {
+   "goruntu_id": "390824295400187",
+   "yil": 2019,
+   "mesafe_m": 8.4,
+   "panorama": false,
+   "aday_sayisi": 9,
+   "dosya": "kizilay-g4.jpg"
+  }
+ },
+ {
+  "id": "trabzon-r1",
+  "kent": "trabzon",
+  "tur": "rota",
+  "ll": [
+   39.723058,
+   41.007744
+  ],
+  "yon": 283,
+  "rota_sayisi": 81,
+  "yol": "Çarşı Camii Sokak",
+  "yt": 3,
+  "kd": 0,
+  "egim": 0.022,
+  "ana": false,
+  "uzunluk": 22,
+  "foto": null,
+  "neden": "25 m içinde görüntü yok"
+ },
+ {
+  "id": "trabzon-r2",
+  "kent": "trabzon",
+  "tur": "rota",
+  "ll": [
+   39.723834,
+   41.006451
+  ],
+  "yon": 9,
+  "rota_sayisi": 80,
+  "yol": "Emin Alemdar Sokak",
+  "yt": 3,
+  "kd": 0,
+  "egim": 0.05,
+  "ana": false,
+  "uzunluk": 26,
+  "foto": null,
+  "neden": "25 m içinde görüntü yok"
+ },
+ {
+  "id": "trabzon-r3",
+  "kent": "trabzon",
+  "tur": "rota",
+  "ll": [
+   39.721295,
+   41.007989
+  ],
+  "yon": 98,
+  "rota_sayisi": 78,
+  "yol": "Kalkanoğlu Caddesi",
+  "yt": 0,
+  "kd": 4,
+  "egim": 0.022,
+  "ana": false,
+  "uzunluk": 29,
+  "foto": null,
+  "neden": "25 m içinde görüntü yok"
+ },
+ {
+  "id": "trabzon-r4",
+  "kent": "trabzon",
+  "tur": "rota",
+  "ll": [
+   39.717486,
+   41.007207
+  ],
+  "yon": 71,
+  "rota_sayisi": 72,
+  "yol": "Kundupoğlu Sokak",
+  "yt": 0,
+  "kd": 4,
+  "egim": 0.07,
+  "ana": false,
+  "uzunluk": 64,
+  "foto": null,
+  "neden": "25 m içinde görüntü yok"
+ },
+ {
+  "id": "trabzon-r5",
+  "kent": "trabzon",
+  "tur": "rota",
+  "ll": [
+   39.716546,
+   41.006051
+  ],
+  "yon": 360,
+  "rota_sayisi": 59,
+  "yol": "",
+  "yt": 3,
+  "kd": 0,
+  "egim": 0.032,
+  "ana": false,
+  "uzunluk": 48,
+  "foto": {
+   "goruntu_id": "478842813222589",
+   "yil": 2019,
+   "mesafe_m": 12.3,
+   "panorama": false,
+   "aday_sayisi": 2,
+   "dosya": "trabzon-r5.jpg"
+  }
+ },
+ {
+  "id": "trabzon-r6",
+  "kent": "trabzon",
+  "tur": "rota",
+  "ll": [
+   39.726926,
+   41.005023
+  ],
+  "yon": 206,
+  "rota_sayisi": 59,
+  "yol": "Şh.Onur Fikret Dülger Caddesi",
+  "yt": 3,
+  "kd": 0,
+  "egim": 0.007,
+  "ana": false,
+  "uzunluk": 44,
+  "foto": null,
+  "neden": "25 m içinde görüntü yok"
+ },
+ {
+  "id": "trabzon-r7",
+  "kent": "trabzon",
+  "tur": "rota",
+  "ll": [
+   39.716563,
+   41.004553
+  ],
+  "yon": 13,
+  "rota_sayisi": 58,
+  "yol": "",
+  "yt": 3,
+  "kd": 0,
+  "egim": 0.027,
+  "ana": false,
+  "uzunluk": 125,
+  "foto": null,
+  "neden": "25 m içinde görüntü yok"
+ },
+ {
+  "id": "trabzon-r8",
+  "kent": "trabzon",
+  "tur": "rota",
+  "ll": [
+   39.719067,
+   41.007989
+  ],
+  "yon": 102,
+  "rota_sayisi": 57,
+  "yol": "Kalkanoğlu Caddesi",
+  "yt": 0,
+  "kd": 4,
+  "egim": 0.023,
+  "ana": false,
+  "uzunluk": 23,
+  "foto": null,
+  "neden": "25 m içinde görüntü yok"
+ },
+ {
+  "id": "trabzon-r9",
+  "kent": "trabzon",
+  "tur": "rota",
+  "ll": [
+   39.73007,
+   41.002889
+  ],
+  "yon": 102,
+  "rota_sayisi": 56,
+  "yol": "Nemlioğlu Sokak",
+  "yt": 0,
+  "kd": 4,
+  "egim": 0.034,
+  "ana": false,
+  "uzunluk": 38,
+  "foto": null,
+  "neden": "25 m içinde görüntü yok"
+ },
+ {
+  "id": "trabzon-r10",
+  "kent": "trabzon",
+  "tur": "rota",
+  "ll": [
+   39.725762,
+   41.006078
+  ],
+  "yon": 1,
+  "rota_sayisi": 46,
+  "yol": "Cumhuriyet Caddesi",
+  "yt": 0,
+  "kd": 4,
+  "egim": 0.002,
+  "ana": false,
+  "uzunluk": 34,
+  "foto": {
+   "goruntu_id": "295642925568116",
+   "yil": 2019,
+   "mesafe_m": 15.2,
+   "panorama": false,
+   "aday_sayisi": 7,
+   "dosya": "trabzon-r10.jpg"
+  }
+ },
+ {
+  "id": "trabzon-g1",
+  "kent": "trabzon",
+  "tur": "gecit",
+  "ll": [
+   39.727575,
+   40.999729
+  ],
+  "rota_sayisi": 32,
+  "foto": null,
+  "neden": "25 m içinde görüntü yok"
+ },
+ {
+  "id": "trabzon-g2",
+  "kent": "trabzon",
+  "tur": "gecit",
+  "ll": [
+   39.719797,
+   41.002958
+  ],
+  "rota_sayisi": 19,
+  "foto": null,
+  "neden": "25 m içinde görüntü yok"
+ },
+ {
+  "id": "trabzon-g3",
+  "kent": "trabzon",
+  "tur": "gecit",
+  "ll": [
+   39.730159,
+   41.006002
+  ],
+  "rota_sayisi": 13,
+  "foto": null,
+  "neden": "25 m içinde görüntü yok"
+ },
+ {
+  "id": "trabzon-g4",
+  "kent": "trabzon",
+  "tur": "gecit",
+  "ll": [
+   39.73034,
+   41.007882
+  ],
+  "rota_sayisi": 3,
+  "foto": {
+   "goruntu_id": "836038157293570",
+   "yil": 2019,
+   "mesafe_m": 20.6,
+   "panorama": false,
+   "aday_sayisi": 3,
+   "dosya": "trabzon-g4.jpg"
+  }
+ },
+ {
+  "id": "bolu-r1",
+  "kent": "bolu",
+  "tur": "rota",
+  "ll": [
+   31.616462,
+   40.735919
+  ],
+  "yon": 38,
+  "rota_sayisi": 19,
+  "yol": "",
+  "yt": 0,
+  "kd": 4,
+  "egim": 0.049,
+  "ana": false,
+  "uzunluk": 62,
+  "foto": null,
+  "neden": "25 m içinde görüntü yok"
+ },
+ {
+  "id": "bolu-r2",
+  "kent": "bolu",
+  "tur": "rota",
+  "ll": [
+   31.633406,
+   40.73508
+  ],
+  "yon": 355,
+  "rota_sayisi": 17,
+  "yol": "",
+  "yt": 0,
+  "kd": 4,
+  "egim": 0.016,
+  "ana": false,
+  "uzunluk": 45,
+  "foto": {
+   "goruntu_id": "1256629254792309",
+   "yil": 2019,
+   "mesafe_m": 7.7,
+   "panorama": false,
+   "aday_sayisi": 4,
+   "dosya": "bolu-r2.jpg"
+  }
+ },
+ {
+  "id": "bolu-r3",
+  "kent": "bolu",
+  "tur": "rota",
+  "ll": [
+   31.613184,
+   40.739111
+  ],
+  "yon": 41,
+  "rota_sayisi": 17,
+  "yol": "",
+  "yt": 3,
+  "kd": 0,
+  "egim": 0.003,
+  "ana": false,
+  "uzunluk": 44,
+  "foto": null,
+  "neden": "25 m içinde görüntü yok"
+ },
+ {
+  "id": "bolu-r4",
+  "kent": "bolu",
+  "tur": "rota",
+  "ll": [
+   31.609855,
+   40.735004
+  ],
+  "yon": 239,
+  "rota_sayisi": 14,
+  "yol": "Çukur Çeşme Sokak",
+  "yt": 0,
+  "kd": 4,
+  "egim": 0.007,
+  "ana": false,
+  "uzunluk": 52,
+  "foto": null,
+  "neden": "25 m içinde görüntü yok"
+ },
+ {
+  "id": "bolu-r5",
+  "kent": "bolu",
+  "tur": "rota",
+  "ll": [
+   31.61185,
+   40.745784
+  ],
+  "yon": 178,
+  "rota_sayisi": 13,
+  "yol": "Dodurga Caddesi",
+  "yt": 0,
+  "kd": 4,
+  "egim": 0.004,
+  "ana": false,
+  "uzunluk": 27,
+  "foto": null,
+  "neden": "25 m içinde görüntü yok"
+ },
+ {
+  "id": "bolu-r6",
+  "kent": "bolu",
+  "tur": "rota",
+  "ll": [
+   31.610772,
+   40.733245
+  ],
+  "yon": 90,
+  "rota_sayisi": 12,
+  "yol": "İzzet Baysal Caddesi",
+  "yt": 0,
+  "kd": 4,
+  "egim": 0.036,
+  "ana": true,
+  "uzunluk": 41,
+  "foto": {
+   "goruntu_id": "145982250850485",
+   "yil": 2019,
+   "mesafe_m": 23.8,
+   "panorama": false,
+   "aday_sayisi": 1,
+   "dosya": "bolu-r6.jpg"
+  }
+ },
+ {
+  "id": "bolu-r7",
+  "kent": "bolu",
+  "tur": "rota",
+  "ll": [
+   31.615096,
+   40.736853
+  ],
+  "yon": 103,
+  "rota_sayisi": 12,
+  "yol": "",
+  "yt": 0,
+  "kd": 4,
+  "egim": 0.008,
+  "ana": false,
+  "uzunluk": 80,
+  "foto": null,
+  "neden": "25 m içinde görüntü yok"
+ },
+ {
+  "id": "bolu-r8",
+  "kent": "bolu",
+  "tur": "rota",
+  "ll": [
+   31.598891,
+   40.739017
+  ],
+  "yon": 351,
+  "rota_sayisi": 12,
+  "yol": "",
+  "yt": 0,
+  "kd": 4,
+  "egim": 0.017,
+  "ana": true,
+  "uzunluk": 57,
+  "foto": null,
+  "neden": "25 m içinde görüntü yok"
+ },
+ {
+  "id": "bolu-r9",
+  "kent": "bolu",
+  "tur": "rota",
+  "ll": [
+   31.617814,
+   40.733693
+  ],
+  "yon": 145,
+  "rota_sayisi": 12,
+  "yol": "",
+  "yt": 0,
+  "kd": 4,
+  "egim": 0.024,
+  "ana": false,
+  "uzunluk": 45,
+  "foto": null,
+  "neden": "25 m içinde görüntü yok"
+ },
+ {
+  "id": "bolu-r10",
+  "kent": "bolu",
+  "tur": "rota",
+  "ll": [
+   31.630434,
+   40.734781
+  ],
+  "yon": 73,
+  "rota_sayisi": 11,
+  "yol": "",
+  "yt": 0,
+  "kd": 4,
+  "egim": 0.006,
+  "ana": false,
+  "uzunluk": 84,
+  "foto": null,
+  "neden": "25 m içinde görüntü yok"
+ },
+ {
+  "id": "bolu-g1",
+  "kent": "bolu",
+  "tur": "gecit",
+  "ll": [
+   31.599155,
+   40.736222
+  ],
+  "rota_sayisi": 8,
+  "foto": null,
+  "neden": "25 m içinde görüntü yok"
+ },
+ {
+  "id": "bolu-g2",
+  "kent": "bolu",
+  "tur": "gecit",
+  "ll": [
+   31.609992,
+   40.730695
+  ],
+  "rota_sayisi": 7,
+  "foto": null,
+  "neden": "25 m içinde görüntü yok"
+ },
+ {
+  "id": "bolu-g3",
+  "kent": "bolu",
+  "tur": "gecit",
+  "ll": [
+   31.631686,
+   40.735788
+  ],
+  "rota_sayisi": 6,
+  "foto": {
+   "goruntu_id": "221955632787180",
+   "yil": 2019,
+   "mesafe_m": 5.1,
+   "panorama": false,
+   "aday_sayisi": 3,
+   "dosya": "bolu-g3.jpg"
+  }
+ },
+ {
+  "id": "bolu-g4",
+  "kent": "bolu",
+  "tur": "gecit",
+  "ll": [
+   31.605588,
+   40.730677
+  ],
+  "rota_sayisi": 4,
+  "foto": null,
+  "neden": "25 m içinde görüntü yok"
+ },
+ {
+  "id": "kayseri-r1",
+  "kent": "kayseri",
+  "tur": "rota",
+  "ll": [
+   35.484993,
+   38.710152
+  ],
+  "yon": 223,
+  "rota_sayisi": 32,
+  "yol": "",
+  "yt": 0,
+  "kd": 4,
+  "egim": 0.013,
+  "ana": true,
+  "uzunluk": 25,
+  "foto": {
+   "goruntu_id": "180635067192294",
+   "yil": 2020,
+   "mesafe_m": 5.0,
+   "panorama": false,
+   "aday_sayisi": 3,
+   "dosya": "kayseri-r1.jpg"
+  }
+ },
+ {
+  "id": "kayseri-r2",
+  "kent": "kayseri",
+  "tur": "rota",
+  "ll": [
+   35.471568,
+   38.72411
+  ],
+  "yon": 11,
+  "rota_sayisi": 27,
+  "yol": "6008. Caddesi",
+  "yt": 0,
+  "kd": 4,
+  "egim": 0.008,
+  "ana": false,
+  "uzunluk": 23,
+  "foto": null,
+  "neden": "25 m içinde görüntü yok"
+ },
+ {
+  "id": "kayseri-r3",
+  "kent": "kayseri",
+  "tur": "rota",
+  "ll": [
+   35.483167,
+   38.709845
+  ],
+  "yon": 260,
+  "rota_sayisi": 25,
+  "yol": "Kartal Bulvarı",
+  "yt": 0,
+  "kd": 4,
+  "egim": 0.02,
+  "ana": true,
+  "uzunluk": 45,
+  "foto": {
+   "goruntu_id": "817811872194859",
+   "yil": 2020,
+   "mesafe_m": 1.8,
+   "panorama": false,
+   "aday_sayisi": 3,
+   "dosya": "kayseri-r3.jpg"
+  }
+ },
+ {
+  "id": "kayseri-r4",
+  "kent": "kayseri",
+  "tur": "rota",
+  "ll": [
+   35.486702,
+   38.711304
+  ],
+  "yon": 248,
+  "rota_sayisi": 24,
+  "yol": "Deliklitaş Caddesi",
+  "yt": 0,
+  "kd": 4,
+  "egim": 0.015,
+  "ana": true,
+  "uzunluk": 147,
+  "foto": null,
+  "neden": "25 m içinde görüntü yok"
+ },
+ {
+  "id": "kayseri-r5",
+  "kent": "kayseri",
+  "tur": "rota",
+  "ll": [
+   35.489972,
+   38.717013
+  ],
+  "yon": 101,
+  "rota_sayisi": 22,
+  "yol": "İnönü Bulvarı",
+  "yt": 0,
+  "kd": 4,
+  "egim": 0.008,
+  "ana": true,
+  "uzunluk": 34,
+  "foto": {
+   "goruntu_id": "186746226662844",
+   "yil": 2019,
+   "mesafe_m": 5.3,
+   "panorama": false,
+   "aday_sayisi": 6,
+   "dosya": "kayseri-r5.jpg"
+  }
+ },
+ {
+  "id": "kayseri-r6",
+  "kent": "kayseri",
+  "tur": "rota",
+  "ll": [
+   35.492476,
+   38.718459
+  ],
+  "yon": 237,
+  "rota_sayisi": 18,
+  "yol": "Nuh Naci Yazgan Caddesi",
+  "yt": 0,
+  "kd": 4,
+  "egim": 0.007,
+  "ana": true,
+  "uzunluk": 66,
+  "foto": {
+   "goruntu_id": "998848350886993",
+   "yil": 2019,
+   "mesafe_m": 2.6,
+   "panorama": false,
+   "aday_sayisi": 7,
+   "dosya": "kayseri-r6.jpg"
+  }
+ },
+ {
+  "id": "kayseri-r7",
+  "kent": "kayseri",
+  "tur": "rota",
+  "ll": [
+   35.480553,
+   38.719556
+  ],
+  "yon": 275,
+  "rota_sayisi": 18,
+  "yol": "Yunus Emre Caddesi",
+  "yt": 0,
+  "kd": 4,
+  "egim": 0.008,
+  "ana": false,
+  "uzunluk": 112,
+  "foto": null,
+  "neden": "25 m içinde görüntü yok"
+ },
+ {
+  "id": "kayseri-r8",
+  "kent": "kayseri",
+  "tur": "rota",
+  "ll": [
+   35.490049,
+   38.712071
+  ],
+  "yon": 249,
+  "rota_sayisi": 17,
+  "yol": "Deliklitaş Caddesi",
+  "yt": 0,
+  "kd": 4,
+  "egim": 0.015,
+  "ana": true,
+  "uzunluk": 55,
+  "foto": {
+   "goruntu_id": "772779593381926",
+   "yil": 2018,
+   "mesafe_m": 22.8,
+   "panorama": false,
+   "aday_sayisi": 2,
+   "dosya": "kayseri-r8.jpg"
+  }
+ },
+ {
+  "id": "kayseri-g1",
+  "kent": "kayseri",
+  "tur": "gecit",
+  "ll": [
+   35.473549,
+   38.719929
+  ],
+  "rota_sayisi": 15,
+  "foto": null,
+  "neden": "25 m içinde görüntü yok"
+ },
+ {
+  "id": "kayseri-g2",
+  "kent": "kayseri",
+  "tur": "gecit",
+  "ll": [
+   35.481322,
+   38.716182
+  ],
+  "rota_sayisi": 6,
+  "foto": {
+   "goruntu_id": "471334000827217",
+   "yil": 2019,
+   "mesafe_m": 12.8,
+   "panorama": false,
+   "aday_sayisi": 3,
+   "dosya": "kayseri-g2.jpg"
+  }
+ },
+ {
+  "id": "kayseri-g3",
+  "kent": "kayseri",
+  "tur": "gecit",
+  "ll": [
+   35.47828,
+   38.721125
+  ],
+  "rota_sayisi": 1,
+  "foto": {
+   "goruntu_id": "2021873134628074",
+   "yil": 2019,
+   "mesafe_m": 16.1,
+   "panorama": false,
+   "aday_sayisi": 6,
+   "dosya": "kayseri-g3.jpg"
+  }
+ },
+ {
+  "id": "kayseri-g4",
+  "kent": "kayseri",
+  "tur": "gecit",
+  "ll": [
+   35.499046,
+   38.724738
+  ],
+  "rota_sayisi": 1,
+  "foto": null,
+  "neden": "25 m içinde görüntü yok"
+ },
+ {
+  "id": "kayseri-alt-gecit",
+  "kent": "kayseri",
+  "tur": "ozel",
+  "ll": [
+   35.48771,
+   38.72166
+  ],
+  "not": "Cumhuriyet Meydanı alt geçit merdiveni; yer üstü geçiş var mı?",
+  "foto": null,
+  "neden": "25 m içinde görüntü yok"
+ }
+]

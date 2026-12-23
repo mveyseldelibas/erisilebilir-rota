@@ -18,7 +18,7 @@ if URL.startswith("yerel"):          # "yerel" ya da "yerel?bolge=..": web/ klas
     srv.RequestHandlerClass.log_message = lambda *a: None
     threading.Thread(target=srv.serve_forever, daemon=True).start()
     URL = f"http://127.0.0.1:{srv.server_address[1]}/" + URL[5:]
-W, H = (1280, 720) if KIP != "mobil" else (390, 800)
+W, H = (1280, 720) if KIP not in ("mobil", "telefon") else (390, 800)
 import psutil, time
 while psutil.virtual_memory().available / 1e9 < float(os.environ.get("RAM_GB", "2")):
     print("boş RAM az, bekleniyor", flush=True); time.sleep(30)
@@ -67,11 +67,25 @@ async def ana():
                     open(os.path.join(OUT, f"k{k[0]:04d}.png"), "wb").write(base64.b64decode(d["result"]["data"])); k[0] += 1
 
             await cmd("Page.enable"); await cmd("Runtime.enable")
-            await cmd("Emulation.setDeviceMetricsOverride", width=W, height=H, deviceScaleFactor=1, mobile=KIP == "mobil")
+            await cmd("Emulation.setDeviceMetricsOverride", width=W, height=H, deviceScaleFactor=1, mobile=KIP in ("mobil", "telefon"))
+            if KIP == "telefon":
+                await cmd("Emulation.setTouchEmulationEnabled", enabled=True, maxTouchPoints=5)
+                await cmd("Network.enable")
+                await cmd("Network.setCacheDisabled", cacheDisabled=True)
+                # yavaş 4G'ye yakın: 1,6 Mbit/sn iniş, 150 ms gecikme
+                await cmd("Network.emulateNetworkConditions", offline=False, latency=150, downloadThroughput=200000, uploadThroughput=90000)
+                await cmd("Browser.grantPermissions", permissions=["geolocation"])
+                await cmd("Emulation.setGeolocationOverride", latitude=float(os.environ.get("KONUM_LAT", 41.0050)), longitude=float(os.environ.get("KONUM_LON", 39.7178)), accuracy=25)
+                t0 = time.time()
             await cmd("Page.navigate", url=URL); await asyncio.sleep(3)
             await ev("new Promise(r=>{const f=()=>window.hazir?r(1):setTimeout(f,300);f()})"); await asyncio.sleep(3)
-            if KIP == "ara":
+            if KIP == "telefon":
+                print(f"açılış (yavaş ağ): {time.time() - t0:.1f} sn", flush=True)
+                await telefon_dene(ev, kare, cmd)
+            elif KIP == "ara":
                 await ara_dene(ev, kare, cmd)
+            elif KIP == "bolgeler":
+                await bolge_dene(ev, kare, cmd)
             elif KIP in ("dene", "mobil"):
                 await kare(1, ad="1_acilis.png")
                 await ev(f"rotaKur({ORNEK_B[0]},{ORNEK_B[1]})"); await kare(1.5, ad="2_tekerlekli_karakoy.png")
@@ -87,6 +101,68 @@ async def ana():
                 await video(ev, kare)
             print("konsol:", konsol[:20])
             print("kare", k[0])
+
+
+async def telefon_dene(ev, kare, cmd):
+    """Telefondaki gerçek akış: aç -> 📍 konum -> hedef yaz -> öneriye dokun -> rota; dokunma hedefi ve yazı boyutu ölçümü."""
+    print("aktarılan:", await ev("Math.round(performance.getEntriesByType('resource').reduce((a,r)=>a+(r.transferSize||0),0)/1024)+' KB, '+performance.getEntriesByType('resource').length+' istek'"))
+    print("küçük dokunma hedefleri (<44 px):", await ev("""[...document.querySelectorAll('#panel button, #panel select, #panel input, #panel label.k')].filter(e=>e.offsetParent).map(e=>{const r=e.getBoundingClientRect();return [(e.id||e.dataset.p||e.dataset.sec||e.textContent.trim().slice(0,14)),Math.round(r.width),Math.round(r.height)]}).filter(x=>x[2]<44).slice(0,30)"""))
+    print("en küçük yazı boyutları:", await ev("""(()=>{const c={};document.querySelectorAll('#panel *').forEach(e=>{if(!e.offsetParent||!e.childNodes.length||![...e.childNodes].some(n=>n.nodeType===3&&n.textContent.trim()))return;const f=parseFloat(getComputedStyle(e).fontSize);c[f]=(c[f]||0)+1});return c})()"""))
+    await kare(1, ad="t1_acilis.png")
+    print("panel yüksekliği / ekran:", await ev("document.getElementById('panel').getBoundingClientRect().height+' / '+innerHeight"))
+    r = await ev("(()=>{const b=document.getElementById('konum').getBoundingClientRect();return [b.x+b.width/2,b.y+b.height/2]})()")
+    await cmd("Input.dispatchTouchEvent", type="touchStart", touchPoints=[{"x": r[0], "y": r[1]}]); await cmd("Input.dispatchTouchEvent", type="touchEnd", touchPoints=[])
+    await asyncio.sleep(4)
+    print("konum sonrası:", await ev("AG.pilot+' | A='+document.getElementById('qA').value+' | '+document.getElementById('bilgi').innerText"))
+    await kare(1, ad="t2_konum.png")
+    q = os.environ.get("HEDEF", "hastane")
+    await ev(f"(()=>{{const i=document.getElementById('qB');i.focus();i.value={json.dumps(q)};i.dispatchEvent(new Event('input'))}})()"); await asyncio.sleep(0.5)
+    print("öneriler:", (await ev("document.getElementById('lB').innerText")).replace(chr(10), " | ")[:300])
+    await kare(0.5, ad="t3_oneri.png")
+    r = await ev("(()=>{const b=document.querySelector('#lB li[data-j]').getBoundingClientRect();return [b.x+b.width/2,b.y+b.height/2]})()")
+    tp = [{"x": r[0], "y": r[1]}]
+    await cmd("Input.dispatchTouchEvent", type="touchStart", touchPoints=tp); await cmd("Input.dispatchTouchEvent", type="touchEnd", touchPoints=[])
+    await asyncio.sleep(2.5)
+    print("dokunma sonrası B:", await ev("document.getElementById('qB').value"))
+    await kare(1, ad="t4_rota.png")
+    print("panel kaydırma:", await ev("document.getElementById('panel').scrollTop"))
+    print("rota görünür alanda mı:", await ev("""(()=>{const p=document.getElementById('panel').getBoundingClientRect();const f=harita.getSource('rota')._data;const c=(f.features||[]).flatMap(x=>x.geometry.coordinates);if(!c.length)return 'rota yok';const ys=c.map(k=>harita.project(k).y),xs=c.map(k=>harita.project(k).x);const gor=ys.filter((y,i)=>y>0&&y<p.top&&xs[i]>0&&xs[i]<innerWidth).length;return Math.round(100*gor/ys.length)+'% nokta panelin üstünde görünür alanda'})()"""))
+    print("panel:", (await ev("['bilgi','secenek','secNot','sonuc'].map(i=>document.getElementById(i).innerText.slice(0,400)).join(' /// ')")).replace(chr(10), " | ")[:700])
+    await ev("document.getElementById('panel').scrollTop=400"); await kare(0.5, ad="t5_panel_kaydir.png")
+    await ev("document.getElementById('ac').click()"); await kare(1, ad="t6_panel_kapali.png")
+
+
+async def bolge_dene(ev, kare, cmd):
+    """83 bölge: her bölgeyi yükle, her örneği üç profille çöz; rota yoksa ya da hata varsa yaz. Birkaç bölgeden kare."""
+    ids = await ev("PILOTLAR.map(p=>p.id)")
+    print("bölge sayısı", len(ids), "| liste:", (await ev("[...document.querySelectorAll('#pilot optgroup')].map(g=>g.label+':'+g.children.length).join(', ')")))
+    sorun, say = [], 0
+    for pid in ids:
+        r = await ev(f"""(async()=>{{await pilotYukle('{pid}');const o=ORNEK['{pid}'],out=[];
+          for(const pr of ['tekerlekli','yasli','bebek']){{profilSec(pr);
+            for(let j=0;j<o.length;j++){{const s=document.getElementById('ornekler');s.value=String(j);s.dispatchEvent(new Event('change'));
+              await new Promise(r=>setTimeout(r,30));
+              out.push([pr,j,!document.getElementById('sonuc').hidden && SEC.length>0, SEC.length]);}}}}
+          return out}})()""")
+        say += len(r or [])
+        kotu = [x for x in (r or []) if not x[2]]
+        if not r or kotu: sorun.append((pid, kotu[:4] if r else "boş"))
+    print("denenen rota", say, "| sorunlu bölge", len(sorun), sorun[:12])
+    for pid, j, ad in [("trabzon", 0, "b1_trabzon.png"), ("mardin", 0, "b2_mardin.png"), ("fatih", 1, "b3_fatih.png"), ("artvin", 0, "b4_artvin.png")]:
+        await ev(f"profilSec('tekerlekli'); pilotYukle('{pid}').then(()=>{{const s=document.getElementById('ornekler');s.value='{j}';s.dispatchEvent(new Event('change'))}})")
+        await kare(2.5, ad=ad)
+        print("PANEL", pid, ":", (await ev("['bilgi','secenek','secNot','sonuc'].map(i=>document.getElementById(i).innerText.slice(0,500)).join(' /// ')")).replace(chr(10), " | ")[:600])
+    # konum: Trabzon meydan -> trabzon bölgesi kendiliğinden yüklenmeli; bölge dışı (Kapadokya kırsalı) -> en yakın
+    await ev("temizle(); konumKullan([39.7178,41.0050],20)"); await asyncio.sleep(2)
+    print("KONUM trabzon:", await ev("AG.pilot+' / '+document.getElementById('qA').value"))
+    await ev("konumKullan([34.83,38.64],20)"); await asyncio.sleep(1)
+    print("BÖLGE DIŞI:", await ev("document.getElementById('bilgi').innerText"))
+    # Türkiye geneli: çerçeveler, sonra Bolu çerçevesine tık
+    await ev("harita.jumpTo({center:[35.2,39.0],zoom:5.3})"); await kare(2, ad="b5_turkiye.png")
+    await ev("harita.jumpTo({center:[31.0,40.6],zoom:8.5})"); await asyncio.sleep(1.5)
+    await ev("(()=>{const p=harita.project([31.611,40.733]);harita.fire('click',{lngLat:{lng:31.611,lat:40.733},point:p,originalEvent:{}})})()"); await asyncio.sleep(3)
+    print("ÇERÇEVEYE TIK:", await ev("AG.pilot+' url='+location.search"))
+    await kare(1, ad="b6_bolu_tik.png")
 
 
 async def ara_dene(ev, kare, cmd):

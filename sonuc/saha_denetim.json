@@ -1,0 +1,730 @@
+{
+ "aciklama": "Değerlendirme yapay zekâ (Claude) tarafından, her nokta için tek bir Mapillary fotoğrafına bakılarak yapıldı; sahada doğrulanmadı. 'd' = fotoğraftan değerlendirilemedi. Görüntüler © Mapillary katkıcıları, CC BY-SA 4.0; yeniden yayımlanmadı.",
+ "noktalar": [
+  {
+   "id": "beyoglu-r2",
+   "tur": "rota",
+   "ll": [
+    28.975908,
+    41.039494
+   ],
+   "goruntu_id": "370789947695627",
+   "yil": 2020,
+   "mesafe_m": 16.9,
+   "merdiven": "yok",
+   "kaldirim": "var",
+   "sonuc": "uygun",
+   "not": "iki yanda kaldırım"
+  },
+  {
+   "id": "beyoglu-r3",
+   "tur": "rota",
+   "ll": [
+    28.97374,
+    41.038569
+   ],
+   "goruntu_id": "141536654657279",
+   "yil": 2019,
+   "mesafe_m": 8.7,
+   "merdiven": "yok",
+   "kaldirim": "var",
+   "sonuc": "uygun",
+   "not": "dar kaldırım"
+  },
+  {
+   "id": "beyoglu-r5",
+   "tur": "rota",
+   "ll": [
+    28.98534,
+    41.037647
+   ],
+   "goruntu_id": "591984371762872",
+   "yil": 2019,
+   "mesafe_m": 7.7,
+   "merdiven": "yok",
+   "kaldirim": "yaya alanı",
+   "sonuc": "uygun",
+   "not": "Taksim yaya alanı, düz taş döşeme"
+  },
+  {
+   "id": "beyoglu-r6",
+   "tur": "rota",
+   "ll": [
+    28.983608,
+    41.038539
+   ],
+   "goruntu_id": "2222486408350960",
+   "yil": 2020,
+   "mesafe_m": 23.8,
+   "merdiven": "yok",
+   "kaldirim": "yaya alanı",
+   "sonuc": "uygun",
+   "not": "araç bariyeri var, yayalar yanından geçiyor"
+  },
+  {
+   "id": "beyoglu-r7",
+   "tur": "rota",
+   "ll": [
+    28.983525,
+    41.035604
+   ],
+   "goruntu_id": "783682658998831",
+   "yil": 2019,
+   "mesafe_m": 1.2,
+   "merdiven": "yok",
+   "kaldirim": "dar",
+   "sonuc": "sorunlu",
+   "not": "parke taşı (pürüzlü) sokak; kaldırım dar ve dubalarla dolu"
+  },
+  {
+   "id": "beyoglu-r8",
+   "tur": "rota",
+   "ll": [
+    28.979429,
+    41.027153
+   ],
+   "goruntu_id": "314605516717671",
+   "yil": 2019,
+   "mesafe_m": 9.6,
+   "merdiven": "yok",
+   "kaldirim": "var",
+   "sonuc": "sorunlu",
+   "not": "kaldırıma park etmiş araç, dubalar"
+  },
+  {
+   "id": "beyoglu-r9",
+   "tur": "rota",
+   "ll": [
+    28.978624,
+    41.034038
+   ],
+   "goruntu_id": "285855997716775",
+   "yil": 2024,
+   "mesafe_m": 5.1,
+   "merdiven": "yok",
+   "kaldirim": "yaya alanı",
+   "sonuc": "uygun",
+   "not": "İstiklal Caddesi"
+  },
+  {
+   "id": "beyoglu-r10",
+   "tur": "rota",
+   "ll": [
+    28.96817,
+    41.034151
+   ],
+   "goruntu_id": "1174420989685342",
+   "yil": 2019,
+   "mesafe_m": 4.2,
+   "merdiven": "yok",
+   "kaldirim": "dar",
+   "sonuc": "uygun",
+   "not": "yoğun cadde, kaldırım dar"
+  },
+  {
+   "id": "kizilay-r2",
+   "tur": "rota",
+   "ll": [
+    32.862086,
+    39.933731
+   ],
+   "goruntu_id": "1112666329718739",
+   "yil": 2023,
+   "mesafe_m": 13.2,
+   "merdiven": "yok",
+   "kaldirim": "var",
+   "sonuc": "uygun",
+   "not": "bulvar, kaldırım var"
+  },
+  {
+   "id": "kizilay-r3",
+   "tur": "rota",
+   "ll": [
+    32.863976,
+    39.933808
+   ],
+   "goruntu_id": "973298077079741",
+   "yil": 2023,
+   "mesafe_m": 7.0,
+   "merdiven": "yok",
+   "kaldirim": "var",
+   "sonuc": "uygun",
+   "not": "bulvar, kaldırım ve korkuluk"
+  },
+  {
+   "id": "kizilay-r4",
+   "tur": "rota",
+   "ll": [
+    32.853525,
+    39.932053
+   ],
+   "goruntu_id": "798948924375790",
+   "yil": 2019,
+   "mesafe_m": 6.8,
+   "merdiven": "yok",
+   "kaldirim": "var",
+   "sonuc": "uygun",
+   "not": "geniş kaldırım, dubalar"
+  },
+  {
+   "id": "kizilay-r5",
+   "tur": "rota",
+   "ll": [
+    32.854333,
+    39.93058
+   ],
+   "goruntu_id": "197393048898312",
+   "yil": 2019,
+   "mesafe_m": 10.1,
+   "merdiven": "yok",
+   "kaldirim": "var",
+   "sonuc": "uygun",
+   "not": "park kenarı kaldırım"
+  },
+  {
+   "id": "kizilay-r6",
+   "tur": "rota",
+   "ll": [
+    32.854193,
+    39.93701
+   ],
+   "goruntu_id": "1215980835498309",
+   "yil": 2019,
+   "mesafe_m": 11.1,
+   "merdiven": "yok",
+   "kaldirim": "var",
+   "sonuc": "uygun",
+   "not": "çit arkasında kaldırım"
+  },
+  {
+   "id": "kizilay-r7",
+   "tur": "rota",
+   "ll": [
+    32.853528,
+    39.934214
+   ],
+   "goruntu_id": "2817299141855475",
+   "yil": 2019,
+   "mesafe_m": 21.1,
+   "merdiven": "d",
+   "kaldirim": "d",
+   "sonuc": "d",
+   "not": "köprü/viyadük, kaldırım görünmüyor"
+  },
+  {
+   "id": "kizilay-r9",
+   "tur": "rota",
+   "ll": [
+    32.854559,
+    39.942527
+   ],
+   "goruntu_id": "307571670921119",
+   "yil": 2019,
+   "mesafe_m": 2.8,
+   "merdiven": "yok",
+   "kaldirim": "var",
+   "sonuc": "uygun",
+   "not": "geniş kaldırım, hissedilebilir yüzey"
+  },
+  {
+   "id": "kizilay-r10",
+   "tur": "rota",
+   "ll": [
+    32.86034,
+    39.933469
+   ],
+   "goruntu_id": "539211573911930",
+   "yil": 2018,
+   "mesafe_m": 6.0,
+   "merdiven": "yok",
+   "kaldirim": "var",
+   "sonuc": "uygun",
+   "not": "ışıklı kavşak, kaldırım var"
+  },
+  {
+   "id": "trabzon-r5",
+   "tur": "rota",
+   "ll": [
+    39.716546,
+    41.006051
+   ],
+   "goruntu_id": "478842813222589",
+   "yil": 2019,
+   "mesafe_m": 12.3,
+   "merdiven": "d",
+   "kaldirim": "d",
+   "sonuc": "d",
+   "not": "bulanık"
+  },
+  {
+   "id": "trabzon-r10",
+   "tur": "rota",
+   "ll": [
+    39.725762,
+    41.006078
+   ],
+   "goruntu_id": "295642925568116",
+   "yil": 2019,
+   "mesafe_m": 15.2,
+   "merdiven": "yok",
+   "kaldirim": "var",
+   "sonuc": "uygun",
+   "not": "yol parke taşı, kaldırım düzgün ve hissedilebilir yüzeyli"
+  },
+  {
+   "id": "bolu-r2",
+   "tur": "rota",
+   "ll": [
+    31.633406,
+    40.73508
+   ],
+   "goruntu_id": "1256629254792309",
+   "yil": 2019,
+   "mesafe_m": 7.7,
+   "merdiven": "yok",
+   "kaldirim": "yok",
+   "sonuc": "sorunlu",
+   "not": "demiryolu alt geçidi, kaldırım yok; araç yolunu paylaşmak gerekiyor"
+  },
+  {
+   "id": "bolu-r6",
+   "tur": "rota",
+   "ll": [
+    31.610772,
+    40.733245
+   ],
+   "goruntu_id": "145982250850485",
+   "yil": 2019,
+   "mesafe_m": 23.8,
+   "merdiven": "d",
+   "kaldirim": "d",
+   "sonuc": "d",
+   "not": "gece, bulanık"
+  },
+  {
+   "id": "kayseri-r1",
+   "tur": "rota",
+   "ll": [
+    35.484993,
+    38.710152
+   ],
+   "goruntu_id": "180635067192294",
+   "yil": 2020,
+   "mesafe_m": 5.0,
+   "merdiven": "yok",
+   "kaldirim": "var",
+   "sonuc": "uygun",
+   "not": "bulvar, kaldırım var (bulanık)"
+  },
+  {
+   "id": "kayseri-r3",
+   "tur": "rota",
+   "ll": [
+    35.483167,
+    38.709845
+   ],
+   "goruntu_id": "817811872194859",
+   "yil": 2020,
+   "mesafe_m": 1.8,
+   "merdiven": "yok",
+   "kaldirim": "var",
+   "sonuc": "uygun",
+   "not": "bulvar, kaldırım var"
+  },
+  {
+   "id": "kayseri-r5",
+   "tur": "rota",
+   "ll": [
+    35.489972,
+    38.717013
+   ],
+   "goruntu_id": "186746226662844",
+   "yil": 2019,
+   "mesafe_m": 5.3,
+   "merdiven": "yok",
+   "kaldirim": "var",
+   "sonuc": "uygun",
+   "not": "bulvar, çizgili geçit ve refüj"
+  },
+  {
+   "id": "kayseri-r6",
+   "tur": "rota",
+   "ll": [
+    35.492476,
+    38.718459
+   ],
+   "goruntu_id": "998848350886993",
+   "yil": 2019,
+   "mesafe_m": 2.6,
+   "merdiven": "yok",
+   "kaldirim": "var",
+   "sonuc": "uygun",
+   "not": "kale önü, kaldırım var"
+  },
+  {
+   "id": "kayseri-r8",
+   "tur": "rota",
+   "ll": [
+    35.490049,
+    38.712071
+   ],
+   "goruntu_id": "772779593381926",
+   "yil": 2018,
+   "mesafe_m": 22.8,
+   "merdiven": "d",
+   "kaldirim": "d",
+   "sonuc": "d",
+   "not": "fotoğraf cami minaresine bakıyor"
+  },
+  {
+   "id": "beyoglu-g2",
+   "tur": "gecit",
+   "ll": [
+    28.97914,
+    41.030387
+   ],
+   "goruntu_id": "210079650637638",
+   "yil": 2019,
+   "mesafe_m": 1.2,
+   "isaretli_gecit": "d",
+   "sonuc": "d",
+   "not": "kaldırım boyunca çekilmiş, kavşak görünmüyor"
+  },
+  {
+   "id": "beyoglu-g3",
+   "tur": "gecit",
+   "ll": [
+    28.971076,
+    41.0379
+   ],
+   "goruntu_id": "2563438600628550",
+   "yil": 2019,
+   "mesafe_m": 0.8,
+   "isaretli_gecit": "yok",
+   "sonuc": "sorunlu",
+   "not": "işaretli geçit yok; bebek arabalı yayalar yol kenarında bekliyor; yakındaki üst geçit merdivenli"
+  },
+  {
+   "id": "beyoglu-g4",
+   "tur": "gecit",
+   "ll": [
+    28.982051,
+    41.029533
+   ],
+   "goruntu_id": "500891031155186",
+   "yil": 2019,
+   "mesafe_m": 0.5,
+   "isaretli_gecit": "yok",
+   "sonuc": "belirsiz",
+   "not": "sakin sokak kavşağı, çizgi yok"
+  },
+  {
+   "id": "kizilay-g3",
+   "tur": "gecit",
+   "ll": [
+    32.856978,
+    39.923808
+   ],
+   "goruntu_id": "879650505955840",
+   "yil": 2019,
+   "mesafe_m": 13.3,
+   "isaretli_gecit": "d",
+   "sonuc": "d",
+   "not": "gece, bulanık"
+  },
+  {
+   "id": "kizilay-g4",
+   "tur": "gecit",
+   "ll": [
+    32.870754,
+    39.9372
+   ],
+   "goruntu_id": "390824295400187",
+   "yil": 2019,
+   "mesafe_m": 8.4,
+   "isaretli_gecit": "d",
+   "sonuc": "d",
+   "not": "fotoğraf bina cephesine bakıyor"
+  },
+  {
+   "id": "trabzon-g4",
+   "tur": "gecit",
+   "ll": [
+    39.73034,
+    41.007882
+   ],
+   "goruntu_id": "836038157293570",
+   "yil": 2019,
+   "mesafe_m": 20.6,
+   "isaretli_gecit": "d",
+   "sonuc": "d",
+   "not": "gece, bulanık"
+  },
+  {
+   "id": "kayseri-g3",
+   "tur": "gecit",
+   "ll": [
+    35.47828,
+    38.721125
+   ],
+   "goruntu_id": "2021873134628074",
+   "yil": 2019,
+   "mesafe_m": 16.1,
+   "isaretli_gecit": "isik",
+   "sonuc": "uygun",
+   "not": "trafik ışıklı kavşak; OSM'de geçit çizilmemiş"
+  },
+  {
+   "id": "beyoglu-h1",
+   "tur": "gecit",
+   "ll": [
+    28.968737,
+    41.032665
+   ],
+   "goruntu_id": "334746461346657",
+   "yil": 2019,
+   "mesafe_m": 5.2,
+   "isaretli_gecit": "yok",
+   "sonuc": "belirsiz",
+   "not": "yoğun sokak, çizgi yok"
+  },
+  {
+   "id": "beyoglu-h2",
+   "tur": "gecit",
+   "ll": [
+    28.982569,
+    41.031231
+   ],
+   "goruntu_id": "2087940674690890",
+   "yil": 2019,
+   "mesafe_m": 4.6,
+   "isaretli_gecit": "yok",
+   "sonuc": "sorunlu",
+   "not": "çizgi yok; köşede yüksek bordür ve dubalar"
+  },
+  {
+   "id": "beyoglu-h4",
+   "tur": "gecit",
+   "ll": [
+    28.979694,
+    41.02885
+   ],
+   "goruntu_id": "211091827274001",
+   "yil": 2019,
+   "mesafe_m": 3.1,
+   "isaretli_gecit": "yok",
+   "sonuc": "belirsiz",
+   "not": "çizgi görünmüyor"
+  },
+  {
+   "id": "beyoglu-h5",
+   "tur": "gecit",
+   "ll": [
+    28.981528,
+    41.042918
+   ],
+   "goruntu_id": "1153956577340269",
+   "yil": 2020,
+   "mesafe_m": 13.1,
+   "isaretli_gecit": "yok",
+   "sonuc": "belirsiz",
+   "not": "dar sokak, çizgi yok"
+  },
+  {
+   "id": "beyoglu-h6",
+   "tur": "gecit",
+   "ll": [
+    28.972816,
+    41.031106
+   ],
+   "goruntu_id": "472811610466471",
+   "yil": 2019,
+   "mesafe_m": 1.9,
+   "isaretli_gecit": "yok",
+   "sonuc": "sorunlu",
+   "not": "yol kenarında korkuluk; çizgi yok"
+  },
+  {
+   "id": "beyoglu-h7",
+   "tur": "gecit",
+   "ll": [
+    28.989875,
+    41.043361
+   ],
+   "goruntu_id": "187544849890296",
+   "yil": 2019,
+   "mesafe_m": 0.7,
+   "isaretli_gecit": "yok",
+   "sonuc": "belirsiz",
+   "not": "ağaçlı cadde, çizgi yok"
+  },
+  {
+   "id": "fatih-h2",
+   "tur": "gecit",
+   "ll": [
+    28.978014,
+    41.011001
+   ],
+   "goruntu_id": "3938595869586837",
+   "yil": 2019,
+   "mesafe_m": 1.0,
+   "isaretli_gecit": "yok",
+   "sonuc": "sorunlu",
+   "not": "tramvay hattı ve dubalar; çizgi görünmüyor"
+  },
+  {
+   "id": "fatih-h3",
+   "tur": "gecit",
+   "ll": [
+    28.972371,
+    41.008391
+   ],
+   "goruntu_id": "309838097381268",
+   "yil": 2019,
+   "mesafe_m": 4.7,
+   "isaretli_gecit": "d",
+   "sonuc": "d",
+   "not": "kaldırım boyunca çekilmiş"
+  },
+  {
+   "id": "fatih-h4",
+   "tur": "gecit",
+   "ll": [
+    28.975805,
+    41.014878
+   ],
+   "goruntu_id": "108520391688350",
+   "yil": 2019,
+   "mesafe_m": 0.4,
+   "isaretli_gecit": "d",
+   "sonuc": "d",
+   "not": "gece"
+  },
+  {
+   "id": "fatih-h5",
+   "tur": "gecit",
+   "ll": [
+    28.964487,
+    41.019757
+   ],
+   "goruntu_id": "1122270781574584",
+   "yil": 2019,
+   "mesafe_m": 1.3,
+   "isaretli_gecit": "yok",
+   "sonuc": "belirsiz",
+   "not": "geniş cadde, çizgi görünmüyor"
+  },
+  {
+   "id": "fatih-h6",
+   "tur": "gecit",
+   "ll": [
+    28.961177,
+    41.013304
+   ],
+   "goruntu_id": "2999548113648068",
+   "yil": 2019,
+   "mesafe_m": 4.6,
+   "isaretli_gecit": "yok",
+   "sonuc": "belirsiz",
+   "not": "kemer altı dar sokak"
+  },
+  {
+   "id": "fatih-h8",
+   "tur": "gecit",
+   "ll": [
+    28.974282,
+    41.005323
+   ],
+   "goruntu_id": "1387436281615139",
+   "yil": 2018,
+   "mesafe_m": 15.4,
+   "isaretli_gecit": "yok",
+   "sonuc": "sorunlu",
+   "not": "parke taşı sokak; kaldırımda basamak/yüksek bordür"
+  },
+  {
+   "id": "kizilay-h4",
+   "tur": "gecit",
+   "ll": [
+    32.854125,
+    39.92878
+   ],
+   "goruntu_id": "1312340942608851",
+   "yil": 2022,
+   "mesafe_m": 11.4,
+   "isaretli_gecit": "d",
+   "sonuc": "d",
+   "not": "trenden çekilmiş"
+  },
+  {
+   "id": "bursa-h1",
+   "tur": "gecit",
+   "ll": [
+    29.072142,
+    40.190705
+   ],
+   "goruntu_id": "1237544443905839",
+   "yil": 2024,
+   "mesafe_m": 4.7,
+   "isaretli_gecit": "yok",
+   "sonuc": "belirsiz",
+   "not": "cadde, çizgi görünmüyor"
+  },
+  {
+   "id": "bursa-h2",
+   "tur": "gecit",
+   "ll": [
+    29.083632,
+    40.197511
+   ],
+   "goruntu_id": "508570280268192",
+   "yil": 2019,
+   "mesafe_m": 12.1,
+   "isaretli_gecit": "yok",
+   "sonuc": "belirsiz",
+   "not": "duvar kenarı yol, çizgi yok"
+  },
+  {
+   "id": "bursa-h3",
+   "tur": "gecit",
+   "ll": [
+    29.085045,
+    40.184143
+   ],
+   "goruntu_id": "1416849670282228",
+   "yil": 2026,
+   "mesafe_m": 1.8,
+   "isaretli_gecit": "yok",
+   "sonuc": "belirsiz",
+   "not": "panorama, kavşakta çizgi görünmüyor"
+  },
+  {
+   "id": "bursa-h7",
+   "tur": "gecit",
+   "ll": [
+    29.073724,
+    40.18761
+   ],
+   "goruntu_id": "232462314895648",
+   "yil": 2019,
+   "mesafe_m": 5.5,
+   "isaretli_gecit": "d",
+   "sonuc": "d",
+   "not": "fotoğraf camiye bakıyor"
+  },
+  {
+   "id": "bursa-h8",
+   "tur": "gecit",
+   "ll": [
+    29.061529,
+    40.182671
+   ],
+   "goruntu_id": "298522805313007",
+   "yil": 2019,
+   "mesafe_m": 4.3,
+   "isaretli_gecit": "d",
+   "sonuc": "d",
+   "not": "kaldırım boyunca çekilmiş"
+  }
+ ]
+}
