@@ -185,6 +185,22 @@
     return { dugum: en, m: Math.sqrt(ed) };
   }
 
+  // Rotanın uç düğümleri. En yakın düğüm bir alt geçitte ya da merdiven ucundaysa rota gereksiz dolanabilir (Kayseri meydanı:
+  // 2,8 km yerine 1,2 km). Bu yüzden merdivensiz ağdaki en yakın düğüm de denenir; o düğüm en çok 30 m daha uzaktaysa ve
+  // toplam yol en az 50 m kısalıyorsa o kullanılır.
+  function uclar(a, c, A, B, maske, duz) {
+    const s = enYakin(a, A[0], A[1], maske), t = enYakin(a, B[0], B[1], maske);
+    const s2 = enYakin(a, A[0], A[1], duz), t2 = enYakin(a, B[0], B[1], duz);
+    const top = (x, y) => { const r = bul(a, c, x.dugum, y.dugum); return r ? uzun(a, r) + x.m + y.m : INF; };
+    let en = [s, t], L = null;
+    for (const [x, y] of [[s2, t], [s, t2], [s2, t2]]) {
+      if ((x.dugum === s.dugum && y.dugum === t.dugum) || x.m > s.m + 30 || y.m > t.m + 30) continue;
+      if (L === null) L = top(s, t) - 50;
+      const l = top(x, y); if (l < L) { L = l; en = [x, y]; }
+    }
+    return en;
+  }
+
   function ozet(a, r, p) {
     const o = { uzunluk: 0, sure_dk: 0, merdiven: 0, merdiven_m: 0, en_dik: 0, dik5_m: 0, dik8_m: 0, veri_yok_m: 0, kaldirim_yok_m: 0,
                 kaldirim_var_m: 0, yaya_yolu_m: 0, puruzlu_m: 0, toprak_m: 0, yuzey_bilinmiyor_m: 0, yuksek_kerb: 0, osm_egim_m: 0 };
@@ -236,7 +252,7 @@
     return parca;
   }
 
-  const Rota = { PROFIL, hazirla, maliyetler, bul, secenekler, anaMaske, enYakin, ozet, geometri, gecisler };
+  const Rota = { PROFIL, hazirla, maliyetler, bul, secenekler, anaMaske, enYakin, uclar, uzun, ozet, geometri, gecisler };
   g.Rota = Rota;
   if (typeof module !== "undefined") module.exports = Rota;
 })(typeof window !== "undefined" ? window : globalThis);

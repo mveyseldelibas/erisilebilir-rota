@@ -473,9 +473,9 @@ function secAd(x) {                // seçeneği ölçüsüyle adlandır
 function hesapla(sigdir) {
   const a = AG; pop.remove(); bilgi("");
   const M = R.anaMaske(a, C[profil]);                 // bu profille ulaşılabilen ana ağ
-  const s = R.enYakin(a, ...noktaA, M), t = R.enYakin(a, ...noktaB, M);
+  const [s, t] = R.uclar(a, C[profil], noktaA, noktaB, M, R.anaMaske(a, C.tekerlekli));
   hesapla.s = s; hesapla.t = t;
-  hesapla.s0 = R.enYakin(a, ...noktaA); hesapla.t0 = R.enYakin(a, ...noktaB);
+  [hesapla.s0, hesapla.t0] = R.uclar(a, C.standart, noktaA, noktaB, null, R.anaMaske(a, C.tekerlekli));
   SEC = R.secenekler(a, C[profil], s.dugum, t.dugum, 1.4);
   hesapla.tut = null;
   if (!secElle || secIdx >= SEC.length) {
@@ -513,7 +513,8 @@ function ciz(sigdir) {
   $("sonucBas").textContent = "Rota: " + R.PROFIL[profil].ad;
   secCiz();
   const s0 = hesapla.s0, t0 = hesapla.t0;
-  const rs = $("kStandart").checked ? R.bul(a, C.standart, s0.dugum, t0.dugum) : null;
+  let rs = $("kStandart").checked ? R.bul(a, C.standart, s0.dugum, t0.dugum) : null;
+  if (rs) { const r2 = R.bul(a, C.standart, s.dugum, t.dugum); if (r2 && R.uzun(a, r2) < R.uzun(a, rs)) rs = r2; }   // "en kısa" rota, profil rotasının uçlarından da denenir
   harita.getSource("std").setData(rs ? { type: "FeatureCollection", features: [{ type: "Feature", properties: {}, geometry: { type: "LineString", coordinates: R.geometri(a, rs).flatMap((p, j) => j ? p.c.slice(1) : p.c) } }] } : BOS);
   harita.getSource("alt").setData({ type: "FeatureCollection", features: SEC.filter((_, j) => j !== secIdx).map(y => ({ type: "Feature", properties: {},
     geometry: { type: "LineString", coordinates: R.geometri(a, y.r).flatMap((p, j) => j ? p.c.slice(1) : p.c) } })) });
